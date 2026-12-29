@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond the Stars ✨</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at bottom, #172747 0%, #090e20 55%, #030611 100%);
+  color: #fff;
+  font-family: Georgia, serif;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 30% 70%, #dce8ff 99%, transparent),
+    radial-gradient(1px 1px at 60% 15%, white 99%, transparent),
+    radial-gradient(2px 2px at 80% 40%, #c4d8ff 99%, transparent),
+    radial-gradient(1px 1px at 90% 80%, white 99%, transparent),
+    radial-gradient(1px 1px at 45% 45%, white 99%, transparent),
+    radial-gradient(2px 2px at 15% 85%, #dce8ff 99%, transparent);
+  background-size: 230px 230px;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+.music {
+  position: fixed;
+  z-index: 20;
+  top: 18px;
+  right: 18px;
+  padding: 10px 15px;
+  border: 1px solid #ffffff40;
+  border-radius: 30px;
+  color: white;
+  background: #ffffff12;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.scene {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 90px 18px 35px;
+  text-align: center;
+}
+
+.heading {
+  font-size: clamp(25px, 5vw, 38px);
+  font-weight: normal;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #c4cce0;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+/* AIRPLANE WITH FLAG */
+
+.sky {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flight {
+  position: absolute;
+  left: -310px;
+  top: 25px;
+  display: flex;
+  align-items: center;
+  animation: fly 13s linear infinite;
+}
+
+@keyframes fly {
+  0% { transform: translateX(0) translateY(8px); }
+  50% { transform: translateX(55vw) translateY(-8px); }
+  100% { transform: translateX(calc(100vw + 420px)) translateY(5px); }
+}
+
+.flag-string {
+  width: 38px;
+  height: 2px;
+  background: #e3e8f4;
+  transform: rotate(-5deg);
+  transform-origin: right center;
+}
+
+.flag {
+  width: 170px;
+  height: 53px;
+  background: linear-gradient(135deg, #f2e5c8, #d6c29d);
+  color: #26314a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: bold;
+  border: 1px solid #fff8;
+  border-radius: 3px 9px 9px 3px;
+  box-shadow: 0 4px 15px #0005;
+  transform-origin: right center;
+  animation: wave 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes wave {
+  from { transform: skewY(-3deg) scaleX(.98); }
+  to { transform: skewY(3deg) scaleX(1); }
+}
+
+.plane {
+  width: 68px;
+  height: 42px;
+  margin-left: -2px;
+  filter: drop-shadow(0 4px 5px #0008);
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+  position: relative;
+  width: min(340px, 90vw);
+  height: 220px;
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.envelope {
+  position: relative;
+  width: 300px;
+  max-width: 90vw;
+  height: 185px;
+  background: #d8c7aa;
+  border-radius: 5px;
+  box-shadow: 0 18px 45px #0008;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #bda989;
+  border-radius: 5px;
+}
+
+.letter-inside {
+  position: absolute;
+  z-index: 2;
+  left: 8%;
+  bottom: 8px;
+  width: 84%;
+  height: 150px;
+  background: #fffaf0;
+  color: #39445b;
+  padding: 20px 12px;
+  font-size: 17px;
+  line-height: 1.5;
+  transition: transform 1.3s ease;
+}
+
+.envelope.open .letter-inside {
+  transform: translateY(-115px);
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #d8c7aa;
+  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 105px;
+  background: #eadcc3;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 1s ease;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.seal {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 85px;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #8f5361;
+  color: #fff0e6;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  transition: opacity .4s;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.hint {
+  margin-top: 24px;
+  color: #d4d9e8;
+  font-size: 14px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .5; }
+}
+
+/* LETTER */
+
+.letter-screen {
+  display: none;
+  width: min(570px, 92vw);
+  background: #fffaf0;
+  color: #354056;
+  border-radius: 8px;
+  padding: 34px 27px;
+  box-shadow: 0 15px 55px #0009;
+  text-align: left;
+  line-height: 1.9;
+  font-size: 16px;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-screen h2 {
+  text-align: center;
+  font-weight: normal;
+  margin-bottom: 20px;
+  color: #5a5363;
+}
+
+.letter-screen p {
+  margin-bottom: 15px;
+}
+
+.signature {
+  text-align: right;
+  margin-top: 25px;
+  font-style: italic;
+}
+
+.cookie-section {
+  display: none;
+  margin-top: 30px;
+  animation: appear .8s ease;
+}
+
+.cookie-section h2 {
+  font-size: 25px;
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+.cookie-section p {
+  color: #d5dced;
+  margin-bottom: 18px;
+}
+
+.cookie {
+  font-size: 52px;
+  margin-bottom: 15px;
+  animation: cookieFloat 2s ease-in-out infinite;
+}
+
+@keyframes cookieFloat {
+  50% { transform: translateY(-9px) rotate(5deg); }
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.choice, .replay {
+  padding: 12px 19px;
+  border: 1px solid #ffffff55;
+  border-radius: 30px;
+  background: #ffffff15;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.choice:hover, .replay:hover {
+  background: #ffffff30;
+  transform: translateY(-3px);
+}
+
+#finishMessage {
+  display: none;
+  margin-top: 18px;
+  color: #e1d7c9;
+  font-size: 14px;
+}
+
+.replay {
+  display: none;
+  margin: 22px auto 0;
+}
+
+@media(max-width: 480px) {
+  .sky { top: 13%; }
+  .flag { width: 145px; font-size: 11px; }
+  .flight { animation-duration: 11s; }
+  .envelope { height: 170px; }
+  .letter-inside { height: 140px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<button class="music" id="musicButton" onclick="toggleMusic()">♫ Music: Off</button>
+
+<main class="scene" id="mainScene">
+
+  <div class="sky">
+    <div class="flight">
+      <div class="flag">Sorry Avni Ji 😭🙏</div>
+      <div class="flag-string"></div>
+      <svg class="plane" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 29 L91 5 L70 53 L49 36 L34 47 L35 33 Z" fill="#e9edf6"/>
+        <path d="M49 36 L91 5 L35 33 Z" fill="#aebbd2"/>
+        <path d="M35 33 L5 29 L49 36" fill="#c7d2e6"/>
+      </svg>
+    </div>
+  </div>
+
+  <h1 class="heading" id="mainHeading">A Little Note for You ✨</h1>
+  <p class="subtitle" id="mainSubtitle">Some words I wanted to share.</p>
+
+  <div class="envelope-area" id="envelopeArea">
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-back"></div>
+      <div class="letter-inside">A little message, just for you...</div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-front"></div>
+      <div class="seal">✦</div>
+    </div>
+  </div>
+
+  <p class="hint" id="hint">Tap the envelope to open it</p>
+
+  <section class="letter-screen" id="letterScreen">
+    <h2>Dear Avni Ji,</h2>
+    <p id="typedMessage"></p>
+    <p class="signature" id="signature"></p>
+  </section>
+
+  <section class="cookie-section" id="cookieSection">
+    <div class="cookie">🍪</div>
+    <h2>A little cookie for you</h2>
+    <p>Will you accept this apology cookie?</p>
+    <div class="choices">
+      <button class="choice" onclick="choose('accept')">Take the cookie 🍪</button>
+      <button class="choice" onclick="choose('later')">Save it for later 🌷</button>
+    </div>
+    <p id="finishMessage"></p>
+    <button class="replay" id="replayButton" onclick="replay()">↻ Read it again</button>
+  </section>
+
+</main>
+
+<script>
+const acceptLink =
+"https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8D%AA+I'll+accept+it!";
+
+const laterLink =
+"https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8C%B7+Save+it+for+later...";
+
+const message =
+"I'm genuinely sorry if I've ever said or done anything that upset you. 😭 I never intended to hurt you or make things awkward between us. Sometimes I might joke around a little too much or say things without thinking, but that doesn't mean I don't value our friendship. I hope you know that I genuinely appreciate having you as a friend. So, please accept this little apology from me, Avni Ji. 😭 No hard feelings, okay?";
+
+let opened = false;
+let typingTimer;
+let audioContext = null;
+let musicOn = false;
+let musicTimer = null;
+
+function openEnvelope() {
+  if (opened) return;
+  opened = true;
+
+  document.getElementById("envelope").classList.add("open");
+  document.getElementById("hint").textContent = "Your letter is ready...";
+
+  setTimeout(() => {
+    document.getElementById("envelopeArea").style.display = "none";
+    document.getElementById("mainHeading").style.display = "none";
+    document.getElementById("mainSubtitle").style.display = "none";
+    document.getElementById("hint").style.display = "none";
+
+    const letter = document.getElementById("letterScreen");
+    letter.style.display = "block";
+    typeMessage();
+  }, 1800);
+}
+
+function typeMessage() {
+  const target = document.getElementById("typedMessage");
+  const signature = document.getElementById("signature");
+  const text = message;
+  let i = 0;
+
+  target.textContent = "";
+  signature.textContent = "";
+
+  clearInterval(typingTimer);
+
+  typingTimer = setInterval(() => {
+    target.textContent += text.charAt(i);
+    i++;
+
+    if (i >= text.length) {
+      clearInterval(typingTimer);
+      signature.textContent = "Take care,\nYour friend 😭";
+      setTimeout(() => {
+        document.getElementById("cookieSection").style.display = "block";
+      }, 700);
+    }
+  }, 32);
+}
+
+function choose(option) {
+  const link = option === "accept" ? acceptLink : laterLink;
+  const finish = document.getElementById("finishMessage");
+
+  finish.style.display = "block";
+  finish.textContent = "Your choice will open a short form. Please press Submit so your answer is recorded. 🌷";
+  document.getElementById("replayButton").style.display = "block";
+
+  window.open(link, "_blank");
+}
+
+/* SOFT SYNTHESIZED PIANO-STYLE MUSIC */
+
+function playNote(frequency, startTime, duration) {
+  if (!audioContext) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.exponentialRampToValueAtTime(0.07, startTime + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start(startTime);
+  oscillator.stop(startTime + duration + 0.05);
+}
+
+function startMusic() {
+  if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  audioContext.resume();
+  musicOn = true;
+  document.getElementById("musicButton").textContent = "♫ Music: On";
+
+  const melody = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+  let index = 0;
+
+  musicTimer = setInterval(() => {
+    if (!musicOn) return;
+    const now = audioContext.currentTime;
+    playNote(melody[index % melody.length], now, 1.2);
+    playNote(melody[(index + 2) % melody.length] / 2, now, 1.5);
+    index++;
+  }, 950);
+}
+
+function stopMusic() {
+  musicOn = false;
+  clearInterval(musicTimer);
+  document.getElementById("musicButton").textContent = "♫ Music: Off";
+}
+
+function toggleMusic() {
+  if (musicOn) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+}
+
+function replay() {
+  clearInterval(typingTimer);
+  opened = false;
+
+  document.getElementById("letterScreen").style.display = "none";
+  document.getElementById("cookieSection").style.display = "none";
+  document.getElementById("finishMessage").style.display = "none";
+  document.getElementById("replayButton").style.display = "none";
+
+  document.getElementById("mainHeading").style.display = "block";
+  document.getElementById("mainSubtitle").style.display = "block";
+  document.getElementById("envelopeArea").style.display = "flex";
+  document.getElementById("hint").style.display = "block";
+  document.getElementById("hint").textContent = "Tap the envelope to open it";
+
+  document.getElementById("envelope").classList.remove("open");
+  document.getElementById("typedMessage").textContent = "";
+  document.getElementById("signature").textContent = "";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
