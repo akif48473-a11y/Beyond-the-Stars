@@ -1,619 +1,260 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Letter for Avni Ji ✨</title>
-
+<meta name="theme-color" content="#f8e5f5">
+<title>A Little Letter for Avni ♡</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  background: radial-gradient(ellipse at bottom, #1b3152, #0a1226 65%, #030713);
-  color: #fff;
-  font-family: Georgia, serif;
+:root{--pink:#f5b8d2;--deep:#b875a0;--ink:#665b70}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;font-family:Arial,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.9),transparent 28%),
+    radial-gradient(ellipse at 88% 24%,rgba(224,218,255,.9),transparent 30%),
+    radial-gradient(ellipse at 50% 95%,rgba(207,244,255,.9),transparent 34%),
+    linear-gradient(135deg,#ffe6f0,#eee6ff 52%,#ddf6ff);
 }
-
-.stars {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
-    radial-gradient(2px 2px at 30% 70%, #dce8ff 99%, transparent),
-    radial-gradient(1px 1px at 60% 15%, white 99%, transparent),
-    radial-gradient(2px 2px at 80% 40%, #c4d8ff 99%, transparent),
-    radial-gradient(1px 1px at 90% 80%, white 99%, transparent),
-    radial-gradient(1px 1px at 45% 45%, white 99%, transparent),
-    radial-gradient(2px 2px at 15% 85%, #dce8ff 99%, transparent);
-  background-size: 230px 230px;
-  animation: twinkle 5s ease-in-out infinite alternate;
-}
-
-@keyframes twinkle {
-  from { opacity: .35; }
-  to { opacity: 1; }
-}
-
-/* AIRCRAFT: BACKGROUND LAYER */
-
-.sky {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.flight {
-  position: absolute;
-  top: 16%;
-  left: -310px;
-  display: flex;
-  align-items: center;
-  animation: fly 17s linear infinite;
-}
-
-@keyframes fly {
-  from { transform: translateX(0) translateY(0); }
-  50% { transform: translateX(55vw) translateY(-9px); }
-  to { transform: translateX(calc(100vw + 420px)) translateY(5px); }
-}
-
-.flag {
-  width: 175px;
-  height: 48px;
-  background: linear-gradient(120deg, #f4e8ce, #d8c29b);
-  color: #27334b;
-  border: 1px solid #fff8;
-  border-radius: 2px 8px 8px 2px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 13px;
-  font-weight: bold;
-  box-shadow: 0 4px 12px #0005;
-  transform-origin: right center;
-  animation: flagWave 1.2s ease-in-out infinite alternate;
-}
-
-@keyframes flagWave {
-  from { transform: perspective(200px) rotateY(-12deg) skewY(-2deg); }
-  to { transform: perspective(200px) rotateY(8deg) skewY(2deg); }
-}
-
-.tow-line {
-  width: 42px;
-  height: 1px;
-  background: #e7e9ef;
-}
-
-.aircraft {
-  width: 105px;
-  height: 65px;
-  filter: drop-shadow(0 5px 5px #0008);
-}
-
-/* MAIN CONTENT: IN FRONT OF AIRCRAFT */
-
-.scene {
-  position: relative;
-  z-index: 2;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 95px 18px 45px;
-  text-align: center;
-}
-
-.music {
-  position: fixed;
-  z-index: 10;
-  top: 18px;
-  right: 18px;
-  padding: 10px 15px;
-  border: 1px solid #ffffff40;
-  border-radius: 30px;
-  color: white;
-  background: #ffffff12;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-}
-
-.heading {
-  font-size: clamp(25px, 5vw, 38px);
-  font-weight: normal;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-}
-
-.subtitle {
-  color: #c4cce0;
-  font-size: 15px;
-  margin-bottom: 20px;
-}
-
-/* ENVELOPE */
-
-.envelope-area {
-  position: relative;
-  width: min(340px, 90vw);
-  height: 220px;
-  margin-top: 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.envelope {
-  position: relative;
-  width: 300px;
-  max-width: 90vw;
-  height: 185px;
-  background: #d8c7aa;
-  border-radius: 5px;
-  box-shadow: 0 18px 45px #0009;
-  cursor: pointer;
-  perspective: 900px;
-}
-
-.envelope-back {
-  position: absolute;
-  inset: 0;
-  background: #bda989;
-  border-radius: 5px;
-}
-
-.letter-inside {
-  position: absolute;
-  z-index: 2;
-  left: 8%;
-  bottom: 8px;
-  width: 84%;
-  height: 150px;
-  background: #fffaf0;
-  color: #39445b;
-  padding: 20px 12px;
-  font-size: 17px;
-  line-height: 1.5;
-  transition: transform 1.3s ease;
-}
-
-.envelope.open .letter-inside {
-  transform: translateY(-115px);
-}
-
-.envelope-front {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: #d8c7aa;
-  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
-}
-
-.envelope-flap {
-  position: absolute;
-  z-index: 5;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 105px;
-  background: #eadcc3;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top;
-  transition: transform 1s ease;
-}
-
-.envelope.open .envelope-flap {
-  transform: rotateX(180deg);
-  z-index: 1;
-}
-
-.seal {
-  position: absolute;
-  z-index: 6;
-  left: 50%;
-  top: 85px;
-  transform: translateX(-50%);
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #8f5361;
-  color: #fff0e6;
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  transition: opacity .4s;
-}
-
-.envelope.open .seal { opacity: 0; }
-
-.hint {
-  margin-top: 24px;
-  color: #d4d9e8;
-  font-size: 14px;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  50% { opacity: .5; }
-}
-
-/* FORMAL LETTER */
-
-.letter-screen {
-  display: none;
-  position: relative;
-  z-index: 3;
-  width: min(590px, 94vw);
-  background: #fffaf0;
-  color: #30394a;
-  border-radius: 3px;
-  padding: 36px 34px;
-  box-shadow: 0 18px 55px #000a;
-  text-align: left;
-  line-height: 1.85;
-  font-size: 16px;
-  animation: appear .8s ease;
-  border: 1px solid #d8c9ac;
-}
-
-.letter-screen::before {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border: 1px solid #e5d9c3;
-  pointer-events: none;
-}
-
-.letter-screen h2 {
-  text-align: center;
-  font-weight: normal;
-  font-size: 23px;
-  color: #50546a;
-  margin-bottom: 24px;
-}
-
-.letter-screen p {
-  position: relative;
-  margin-bottom: 16px;
-}
-
-.letter-date {
-  text-align: right;
-  font-size: 13px;
-  color: #7b7d85;
-  margin-bottom: 22px !important;
-}
-
-.letter-greeting {
-  font-weight: bold;
-  margin-bottom: 14px !important;
-}
-
-.letter-closing {
-  margin-top: 24px;
-}
-
-.signature {
-  text-align: right;
-  margin-top: 4px;
-  font-style: italic;
-}
-
-/* COOKIE SECTION */
-
-.cookie-section {
-  display: none;
-  position: relative;
-  z-index: 3;
-  margin-top: 30px;
-  animation: appear .8s ease;
-}
-
-.cookie-section h2 {
-  font-size: 25px;
-  font-weight: normal;
-  margin-bottom: 12px;
-}
-
-.cookie-section p {
-  color: #d5dced;
-  margin-bottom: 18px;
-}
-
-.cookie {
-  font-size: 52px;
-  margin-bottom: 15px;
-  animation: cookieFloat 2s ease-in-out infinite;
-}
-
-@keyframes cookieFloat {
-  50% { transform: translateY(-9px) rotate(5deg); }
-}
-
-.choices {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-
-.choice, .replay {
-  padding: 12px 19px;
-  border: 1px solid #ffffff55;
-  border-radius: 30px;
-  background: #ffffff15;
-  color: white;
-  font-size: 14px;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.choice:hover, .replay:hover {
-  background: #ffffff30;
-  transform: translateY(-3px);
-}
-
-#finishMessage {
-  display: none;
-  margin-top: 18px;
-  color: #e1d7c9;
-  font-size: 14px;
-}
-
-.replay {
-  display: none;
-  margin: 22px auto 0;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media(max-width: 480px) {
-  .flight { top: 13%; }
-  .flag { width: 145px; font-size: 11px; }
-  .aircraft { width: 85px; }
-  .letter-screen { padding: 30px 22px; }
-}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.cloud{position:absolute;font-size:clamp(42px,7vw,78px);opacity:.78;filter:drop-shadow(0 5px 5px #b8a0c522);animation:cloudDrift 34s linear infinite}
+.cloud.c1{top:10%;left:-130px}.cloud.c2{top:39%;left:-170px;animation-delay:10s;font-size:88px}.cloud.c3{top:75%;left:-130px;animation-delay:19s}
+@keyframes cloudDrift{from{translate:-40px 0}to{translate:calc(100vw + 240px) 0}}
+.sparkle{position:absolute;color:#fff;font-size:20px;text-shadow:0 0 8px #fff;animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25;scale:.7}to{opacity:1;scale:1.25}}
+/* Nyan-style cats */
+.nyan{position:fixed;z-index:1;display:flex;align-items:center;pointer-events:none;animation:nyanFly linear infinite}
+.nyan .trail{width:clamp(65px,12vw,115px);height:24px;border-radius:4px;background:linear-gradient(to bottom,#ff7777 0 16.6%,#ffb76c 16.6% 33.2%,#fff080 33.2% 49.8%,#8be8a2 49.8% 66.4%,#80c9ff 66.4% 83%,#c7a0ff 83% 100%);opacity:.82}
+.nyan .kitty{font-size:clamp(28px,5vw,42px);margin-left:-4px;filter:drop-shadow(0 3px 2px #9475a555)}
+.nyan.n1{top:20%;left:-180px;animation-duration:24s}
+.nyan.n2{top:53%;left:-180px;animation-duration:29s;animation-delay:7s;scale:.78}
+.nyan.n3{top:79%;left:-180px;animation-duration:26s;animation-delay:13s;scale:.65}
+@keyframes nyanFly{from{translate:-20px 0}to{translate:calc(100vw + 250px) 0}}
+/* Plane and its towed flag */
+.plane-wrap{position:fixed;z-index:1;top:7%;left:-360px;display:flex;align-items:center;pointer-events:none;animation:planeFly 32s linear infinite}
+.plane{width:clamp(125px,25vw,190px);height:auto;overflow:visible}
+.flag-line{width:27px;border-top:2px dashed #c68eae}
+.flag{padding:8px 15px;background:linear-gradient(135deg,#fff,#ffe6f1);border:2px solid #edb8d1;border-radius:5px 12px 12px 5px;color:#b66e99;font: bold 17px Georgia,serif;white-space:nowrap;box-shadow:0 4px 12px #9e78a333;transform:rotate(2deg)}
+@keyframes planeFly{from{translate:0 0}to{translate:calc(100vw + 470px) 0}}
+main{position:relative;z-index:3;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:36px 14px}
+.container{width:min(100%,560px);text-align:center}
+.intro{font-size:15px;letter-spacing:.2px;color:#916e9e;margin:0 0 24px}
+h1{font:700 clamp(25px,6vw,34px) Georgia,serif;color:#b875a0;margin:0 0 10px}
+.subtitle{font-size:14px;color:#987da4;margin-bottom:25px}
+/* Envelope */
+.envelope-area{position:relative;width:280px;height:195px;margin:0 auto;cursor:pointer;perspective:900px;outline:none}
+.envelope{position:absolute;bottom:0;width:100%;height:150px;background:#f6b9d2;border-radius:8px;box-shadow:0 12px 25px #a77caa35}
+.envelope:before{content:"";position:absolute;inset:0;background:#fbd0e2;clip-path:polygon(0 0,50% 60%,100% 0);z-index:3}
+.envelope:after{content:"";position:absolute;inset:0;background:#efa8c8;clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:4}
+.flap{position:absolute;top:0;left:0;width:100%;height:100px;background:#f4a9ca;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.3s ease;z-index:5}
+.letter-peek{position:absolute;bottom:9px;left:10px;width:260px;height:155px;background:#fffdfd;border-radius:5px;box-shadow:0 3px 12px #92739a25;z-index:2;display:flex;align-items:center;justify-content:center;color:#b17c9d;font:16px Georgia,serif;transition:transform 1.5s ease}
+.envelope-area.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope-area.open .letter-peek{transform:translateY(-105px)}
+.tap-message{margin:20px 0 0;color:#9a76a7;font-size:14px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{opacity:.48}}
+/* Letter */
+.message-card{display:none;margin:28px auto 0;padding:26px 23px;background:rgba(255,255,255,.91);border:1px solid #f3d5e8;border-radius:18px;box-shadow:0 12px 35px #a98bb52b;text-align:left;animation:appear .8s ease}
+.message-card.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.message-card h2{text-align:center;font:700 24px Georgia,serif;color:#b875a0;margin:0 0 20px}
+.letter-text{font-size:15px;line-height:1.85;white-space:pre-wrap;color:#665b70;min-height:190px}
+.signature{margin-top:18px;text-align:right;line-height:1.8;color:#a16f9a;font-family:Georgia,serif}
+.cookie-section{display:none;margin:22px auto 0;padding:20px;background:rgba(255,255,255,.78);border:1px solid #f3d5e8;border-radius:16px;text-align:center}
+.cookie-section.show{display:block;animation:appear .7s ease}
+.cookie-section h3{font:700 19px Georgia,serif;color:#b875a0;margin-bottom:8px}
+.cookie-section p{font-size:14px;line-height:1.6;margin-bottom:15px}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+button{border:0;border-radius:22px;padding:11px 17px;font-size:14px;font-weight:600;cursor:pointer;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.accept{background:#f6c3dc;color:#865575}
+.later{background:#e8e1ff;color:#75638f}
+.utility{background:#fff;color:#98739d;border:1px solid #efd7e7}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:18px auto 0}
+.controls button{font-size:13px}
+.footer{margin:20px 0 0;font-size:12px;color:#a28baa}
+@media(max-width:420px){.message-card{padding:22px 17px}.letter-text{font-size:14px}.envelope-area{scale:.92;margin-top:-5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-
-<div class="stars"></div>
-
-<!-- AIRCRAFT AND FLAG ARE BEHIND THE CONTENT -->
-<div class="sky">
-  <div class="flight">
-    <div class="flag">Sorry Avni Ji 😭🙏</div>
-    <div class="tow-line"></div>
-
-    <!-- Stylised passenger aircraft silhouette -->
-    <svg class="aircraft" viewBox="0 0 160 100"
-         xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 46 L68 42 L91 8 Q96 2 101 5 L91 43
-               L143 46 Q153 48 143 53 L91 57
-               L101 94 Q96 98 91 92 L68 59 L12 55
-               Q3 52 12 46Z" fill="#e9edf6"/>
-      <path d="M68 42 L91 8 L101 5 L91 43Z" fill="#b7c5dc"/>
-      <path d="M68 59 L91 92 L101 94 L91 57Z" fill="#b7c5dc"/>
-      <path d="M30 49 L120 49" stroke="#9aa9c2" stroke-width="2"/>
-      <path d="M42 47 L42 53 M53 46 L53 54 M64 46 L64 54
-               M75 46 L75 54 M86 46 L86 54"
-            stroke="#9aa9c2" stroke-width="2"/>
-    </svg>
-  </div>
+<div class="sky" aria-hidden="true">
+  <div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="cloud c3">☁️</div>
+  <span class="sparkle" style="top:13%;left:18%">✦</span>
+  <span class="sparkle" style="top:29%;left:78%;animation-delay:.7s">✧</span>
+  <span class="sparkle" style="top:65%;left:12%;animation-delay:1.2s">✦</span>
+  <span class="sparkle" style="top:84%;left:83%;animation-delay:.4s">✧</span>
+  <span class="sparkle" style="top:48%;left:92%;animation-delay:1.5s">✦</span>
+  <span class="sparkle" style="top:8%;left:57%;animation-delay:.9s">✧</span>
 </div>
 
-<button class="music" id="musicButton" onclick="toggleMusic()">♫ Music: Off</button>
+<div class="nyan n1" aria-hidden="true"><span class="trail"></span><span class="kitty">🐱</span></div>
+<div class="nyan n2" aria-hidden="true"><span class="trail"></span><span class="kitty">🐱</span></div>
+<div class="nyan n3" aria-hidden="true"><span class="trail"></span><span class="kitty">🐱</span></div>
 
-<main class="scene">
+<div class="plane-wrap" aria-hidden="true">
+  <svg class="plane" viewBox="0 0 220 105" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 48 Q22 31 58 34 L190 45 Q207 47 207 54 Q207 61 190 63 L58 72 Q23 75 12 59 Q6 53 12 48Z" fill="#fff" stroke="#b5a1c7" stroke-width="2"/>
+    <path d="M91 42 L119 8 Q123 3 130 7 L122 45Z" fill="#d9d2f4" stroke="#aa9bc4" stroke-width="2"/>
+    <path d="M91 65 L120 96 Q125 101 131 96 L123 62Z" fill="#d9d2f4" stroke="#aa9bc4" stroke-width="2"/>
+    <path d="M25 43 L8 25 Q5 21 11 20 L49 39Z" fill="#e7dff8" stroke="#aa9bc4" stroke-width="2"/>
+    <path d="M25 65 L8 83 Q5 87 11 88 L49 69Z" fill="#e7dff8" stroke="#aa9bc4" stroke-width="2"/>
+    <path d="M15 48 Q2 53 15 59" fill="none" stroke="#f2a6c7" stroke-width="3"/>
+    <g fill="#9a8eb4"><circle cx="68" cy="48" r="3"/><circle cx="83" cy="49" r="3"/><circle cx="98" cy="50" r="3"/><circle cx="113" cy="51" r="3"/><circle cx="128" cy="52" r="3"/><circle cx="143" cy="53" r="3"/></g>
+    <path d="M49 69 L52 80 M61 68 L65 79" stroke="#aaa0bd" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <span class="flag-line"></span><div class="flag">AVNI ♡</div>
+</div>
 
-  <h1 class="heading" id="mainHeading">A Letter for You ✨</h1>
-  <p class="subtitle" id="mainSubtitle">A few words I wanted to share.</p>
+<main>
+<div class="container">
+  <h1>A little something for you ♡</h1>
+  <p class="intro">A tiny letter travelling through a very cute sky ☁️</p>
 
-  <div class="envelope-area" id="envelopeArea">
-    <div class="envelope" id="envelope" onclick="openEnvelope()">
-      <div class="envelope-back"></div>
-      <div class="letter-inside">A personal letter, just for you...</div>
-      <div class="envelope-flap"></div>
-      <div class="envelope-front"></div>
-      <div class="seal">✦</div>
-    </div>
+  <div class="envelope-area" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+    <div class="letter-peek">A letter for Avni ♡</div>
+    <div class="envelope"></div>
+    <div class="flap"></div>
   </div>
+  <p class="tap-message" id="tapMessage">Tap the envelope to open it ✉️</p>
 
-  <p class="hint" id="hint">Tap the envelope to open it</p>
-
-  <section class="letter-screen" id="letterScreen">
-    <h2>A Sincere Apology</h2>
-
-    <p class="letter-date">A little note for you</p>
-
-    <p class="letter-greeting">Dear Avni Ji,</p>
-
-    <p id="paragraphOne"></p>
-    <p id="paragraphTwo"></p>
-    <p id="paragraphThree"></p>
-
-    <p class="letter-closing" id="closing"></p>
-    <p class="signature" id="signature"></p>
+  <section class="message-card" id="messageCard">
+    <h2>Dear Avni Ji,</h2>
+    <div class="letter-text" id="letterText"></div>
+    <div class="signature" id="signature" hidden>
+      Take care,<br>Your friend 😭
+    </div>
   </section>
 
   <section class="cookie-section" id="cookieSection">
-    <div class="cookie">🍪</div>
-    <h2>A little cookie for you</h2>
-    <p>Will you accept this apology cookie?</p>
-
-    <div class="choices">
-      <button class="choice" onclick="choose('accept')">Take the cookie 🍪</button>
-      <button class="choice" onclick="choose('later')">Save it for later 🌷</button>
+    <h3>One tiny question… 🍪</h3>
+    <p>Will you accept this little apology?</p>
+    <div class="buttons">
+      <button class="accept" id="acceptBtn">Take the cookie 🍪</button>
+      <button class="later" id="laterBtn">Save it for later 🌷</button>
     </div>
-
-    <p id="finishMessage"></p>
-    <button class="replay" id="replayButton" onclick="replay()">↻ Read it again</button>
   </section>
 
+  <div class="controls">
+    <button class="utility" id="replayBtn">↻ Read again</button>
+    <button class="utility" id="musicBtn">♫ Piano: Off</button>
+  </div>
+  <p class="footer">Made with a little kindness, clouds and cats ♡</p>
+</div>
 </main>
 
 <script>
-const acceptLink =
-"https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8D%AA+I'll+accept+it!";
+const apology =
+"I just wanted to say I'm genuinely sorry if I've ever said or done anything that upset you. 😭\n\n" +
+"I never intended to hurt you or make things awkward between us. Sometimes I might joke around a little too much or say things without thinking, but that doesn't mean I don't value our friendship.\n\n" +
+"I hope you know that I genuinely appreciate having you as a friend. And yes, this letter has been delivered by an entire aviation and Nyan Cat department, so please acknowledge their hard work. 😭\n\n" +
+"So, please accept this little apology from me, Avni Ji. 🥹\n\n" +
+"No hard feelings, okay?";
 
-const laterLink =
-"https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8C%B7+Save+it+for+later...";
+const acceptURL = "https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8D%AA+I'll+accept+it!";
+const laterURL = "https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8C%B7+Save+it+for+later...";
 
-const paragraphs = [
-  "I am writing this to sincerely apologise if anything I have said or done has upset you. I never intended to hurt you or make you feel uncomfortable, and I genuinely regret it if I did.",
-  "I realise that sometimes my jokes or words may not come across the way I intend them to. I should have been more thoughtful, and I will try to be more considerate in the future.",
-  "I truly value our friendship and appreciate the good moments we have shared. I hope we can leave any awkwardness behind, but please take all the time you need. There is no pressure to respond."
-];
-
+const envelope = document.getElementById("envelope");
+const tapMessage = document.getElementById("tapMessage");
+const messageCard = document.getElementById("messageCard");
+const letterText = document.getElementById("letterText");
+const signature = document.getElementById("signature");
+const cookieSection = document.getElementById("cookieSection");
 let opened = false;
-let typingTimer;
+let typingTimer = null;
 let audioContext = null;
-let musicOn = false;
 let musicTimer = null;
+let musicOn = false;
 
-function typeText(element, text, speed, done) {
-  let i = 0;
-  element.textContent = "";
-  typingTimer = setInterval(() => {
-    element.textContent += text.charAt(i);
-    i++;
-    if (i >= text.length) {
-      clearInterval(typingTimer);
-      if (done) done();
-    }
-  }, speed);
-}
-
-function openEnvelope() {
-  if (opened) return;
+function openLetter(){
+  if(opened) return;
   opened = true;
-
-  document.getElementById("envelope").classList.add("open");
-  document.getElementById("hint").textContent = "Your letter is ready...";
-
+  envelope.classList.add("open");
+  tapMessage.textContent = "Your letter is ready… tap it to read ♡";
   setTimeout(() => {
-    document.getElementById("envelopeArea").style.display = "none";
-    document.getElementById("mainHeading").style.display = "none";
-    document.getElementById("mainSubtitle").style.display = "none";
-    document.getElementById("hint").style.display = "none";
-
-    const letter = document.getElementById("letterScreen");
-    letter.style.display = "block";
-
-    typeText(document.getElementById("paragraphOne"), paragraphs[0], 22, () => {
-      typeText(document.getElementById("paragraphTwo"), paragraphs[1], 22, () => {
-        typeText(document.getElementById("paragraphThree"), paragraphs[2], 22, () => {
-          document.getElementById("closing").textContent = "Yours sincerely,";
-          document.getElementById("signature").textContent = "Akif";
-          setTimeout(() => {
-            document.getElementById("cookieSection").style.display = "block";
-          }, 700);
-        });
-      });
-    });
-  }, 1800);
+    messageCard.classList.add("show");
+    tapMessage.textContent = "A little message, just for you ♡";
+    typeLetter();
+    messageCard.scrollIntoView({behavior:"smooth",block:"center"});
+  }, 1500);
 }
 
-function choose(option) {
-  const link = option === "accept" ? acceptLink : laterLink;
-
-  document.getElementById("finishMessage").style.display = "block";
-  document.getElementById("finishMessage").textContent =
-    "Your choice will open a short form. Please press Submit so your answer is recorded. 🌷";
-
-  document.getElementById("replayButton").style.display = "block";
-  window.open(link, "_blank");
+function typeLetter(){
+  clearInterval(typingTimer);
+  letterText.textContent = "";
+  signature.hidden = true;
+  cookieSection.classList.remove("show");
+  let i = 0;
+  typingTimer = setInterval(() => {
+    letterText.textContent += apology.charAt(i);
+    i++;
+    if(i >= apology.length){
+      clearInterval(typingTimer);
+      signature.hidden = false;
+      cookieSection.classList.add("show");
+      cookieSection.scrollIntoView({behavior:"smooth",block:"nearest"});
+    }
+  }, 28);
 }
 
-/* SOFT SYNTHESIZED PIANO-STYLE MUSIC */
+envelope.addEventListener("click", openLetter);
+envelope.addEventListener("keydown", e => {
+  if(e.key === "Enter" || e.key === " "){e.preventDefault();openLetter();}
+});
 
-function playNote(frequency, startTime, duration) {
-  if (!audioContext) return;
+document.getElementById("acceptBtn").addEventListener("click", () => {
+  window.open(acceptURL,"_blank","noopener");
+});
+document.getElementById("laterBtn").addEventListener("click", () => {
+  window.open(laterURL,"_blank","noopener");
+});
 
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-
-  oscillator.type = "sine";
-  oscillator.frequency.value = frequency;
-
-  gain.gain.setValueAtTime(0.0001, startTime);
-  gain.gain.exponentialRampToValueAtTime(0.055, startTime + 0.04);
-  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
-
-  oscillator.start(startTime);
-  oscillator.stop(startTime + duration + 0.05);
-}
-
-function startMusic() {
-  if (!audioContext) {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  }
-
-  audioContext.resume();
-  musicOn = true;
-  document.getElementById("musicButton").textContent = "♫ Music: On";
-
-  const melody = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
-  let index = 0;
-
-  musicTimer = setInterval(() => {
-    if (!musicOn) return;
-    const now = audioContext.currentTime;
-    playNote(melody[index % melody.length], now, 1.2);
-    playNote(melody[(index + 2) % melody.length] / 2, now, 1.5);
-    index++;
-  }, 950);
-}
-
-function stopMusic() {
-  musicOn = false;
-  clearInterval(musicTimer);
-  document.getElementById("musicButton").textContent = "♫ Music: Off";
-}
-
-function toggleMusic() {
-  if (musicOn) stopMusic();
-  else startMusic();
-}
-
-function replay() {
+document.getElementById("replayBtn").addEventListener("click", () => {
   clearInterval(typingTimer);
   opened = false;
+  envelope.classList.remove("open");
+  messageCard.classList.remove("show");
+  cookieSection.classList.remove("show");
+  letterText.textContent = "";
+  signature.hidden = true;
+  tapMessage.textContent = "Tap the envelope to open it ✉️";
+  window.scrollTo({top:0,behavior:"smooth"});
+});
 
-  document.getElementById("letterScreen").style.display = "none";
-  document.getElementById("cookieSection").style.display = "none";
-  document.getElementById("finishMessage").style.display = "none";
-  document.getElementById("replayButton").style.display = "none";
-
-  document.getElementById("mainHeading").style.display = "block";
-  document.getElementById("mainSubtitle").style.display = "block";
-  document.getElementById("envelopeArea").style.display = "flex";
-  document.getElementById("hint").style.display = "block";
-  document.getElementById("hint").textContent = "Tap the envelope to open it";
-
-  document.getElementById("envelope").classList.remove("open");
-
-  ["paragraphOne", "paragraphTwo", "paragraphThree", "closing", "signature"]
-    .forEach(id => document.getElementById(id).textContent = "");
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+/* Gentle synthesized piano-like notes; starts only after the visitor taps the button. */
+function playNote(freq,duration){
+  if(!audioContext) return;
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  oscillator.type = "sine";
+  oscillator.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.045,audioContext.currentTime+0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+duration);
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+duration+0.03);
 }
+const notes = [523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46];
+let noteIndex = 0;
+document.getElementById("musicBtn").addEventListener("click", async () => {
+  const button = document.getElementById("musicBtn");
+  if(!musicOn){
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx){button.textContent="♫ Audio unavailable";return;}
+    audioContext = audioContext || new AudioCtx();
+    if(audioContext.state === "suspended") await audioContext.resume();
+    musicOn = true;
+    button.textContent = "♫ Piano: On";
+    playNote(notes[noteIndex++ % notes.length],0.8);
+    musicTimer = setInterval(() => playNote(notes[noteIndex++ % notes.length],0.8),650);
+  }else{
+    musicOn = false;
+    clearInterval(musicTimer);
+    button.textContent = "♫ Piano: Off";
+  }
+});
 </script>
-
 </body>
 </html>
