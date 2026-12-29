@@ -4,19 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beyond the Stars ✨</title>
+<title>A Letter for Avni Ji ✨</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   min-height: 100vh;
   overflow-x: hidden;
-  background: radial-gradient(ellipse at bottom, #172747 0%, #090e20 55%, #030611 100%);
+  background: radial-gradient(ellipse at bottom, #1b3152, #0a1226 65%, #030713);
   color: #fff;
   font-family: Georgia, serif;
 }
@@ -24,6 +20,7 @@ body {
 .stars {
   position: fixed;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
   background-image:
     radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
@@ -42,9 +39,82 @@ body {
   to { opacity: 1; }
 }
 
+/* AIRCRAFT: BACKGROUND LAYER */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flight {
+  position: absolute;
+  top: 16%;
+  left: -310px;
+  display: flex;
+  align-items: center;
+  animation: fly 17s linear infinite;
+}
+
+@keyframes fly {
+  from { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(55vw) translateY(-9px); }
+  to { transform: translateX(calc(100vw + 420px)) translateY(5px); }
+}
+
+.flag {
+  width: 175px;
+  height: 48px;
+  background: linear-gradient(120deg, #f4e8ce, #d8c29b);
+  color: #27334b;
+  border: 1px solid #fff8;
+  border-radius: 2px 8px 8px 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px #0005;
+  transform-origin: right center;
+  animation: flagWave 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes flagWave {
+  from { transform: perspective(200px) rotateY(-12deg) skewY(-2deg); }
+  to { transform: perspective(200px) rotateY(8deg) skewY(2deg); }
+}
+
+.tow-line {
+  width: 42px;
+  height: 1px;
+  background: #e7e9ef;
+}
+
+.aircraft {
+  width: 105px;
+  height: 65px;
+  filter: drop-shadow(0 5px 5px #0008);
+}
+
+/* MAIN CONTENT: IN FRONT OF AIRCRAFT */
+
+.scene {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 95px 18px 45px;
+  text-align: center;
+}
+
 .music {
   position: fixed;
-  z-index: 20;
+  z-index: 10;
   top: 18px;
   right: 18px;
   padding: 10px 15px;
@@ -56,21 +126,10 @@ body {
   backdrop-filter: blur(8px);
 }
 
-.scene {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  padding: 90px 18px 35px;
-  text-align: center;
-}
-
 .heading {
   font-size: clamp(25px, 5vw, 38px);
   font-weight: normal;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   margin-bottom: 12px;
 }
 
@@ -80,78 +139,13 @@ body {
   margin-bottom: 20px;
 }
 
-/* AIRPLANE WITH FLAG */
-
-.sky {
-  position: absolute;
-  top: 17%;
-  left: 0;
-  width: 100%;
-  height: 100px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.flight {
-  position: absolute;
-  left: -310px;
-  top: 25px;
-  display: flex;
-  align-items: center;
-  animation: fly 13s linear infinite;
-}
-
-@keyframes fly {
-  0% { transform: translateX(0) translateY(8px); }
-  50% { transform: translateX(55vw) translateY(-8px); }
-  100% { transform: translateX(calc(100vw + 420px)) translateY(5px); }
-}
-
-.flag-string {
-  width: 38px;
-  height: 2px;
-  background: #e3e8f4;
-  transform: rotate(-5deg);
-  transform-origin: right center;
-}
-
-.flag {
-  width: 170px;
-  height: 53px;
-  background: linear-gradient(135deg, #f2e5c8, #d6c29d);
-  color: #26314a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: Georgia, serif;
-  font-size: 13px;
-  font-weight: bold;
-  border: 1px solid #fff8;
-  border-radius: 3px 9px 9px 3px;
-  box-shadow: 0 4px 15px #0005;
-  transform-origin: right center;
-  animation: wave 1.3s ease-in-out infinite alternate;
-}
-
-@keyframes wave {
-  from { transform: skewY(-3deg) scaleX(.98); }
-  to { transform: skewY(3deg) scaleX(1); }
-}
-
-.plane {
-  width: 68px;
-  height: 42px;
-  margin-left: -2px;
-  filter: drop-shadow(0 4px 5px #0008);
-}
-
 /* ENVELOPE */
 
 .envelope-area {
   position: relative;
   width: min(340px, 90vw);
   height: 220px;
-  margin-top: 22px;
+  margin-top: 20px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -164,7 +158,7 @@ body {
   height: 185px;
   background: #d8c7aa;
   border-radius: 5px;
-  box-shadow: 0 18px 45px #0008;
+  box-shadow: 0 18px 45px #0009;
   cursor: pointer;
   perspective: 900px;
 }
@@ -238,9 +232,7 @@ body {
   transition: opacity .4s;
 }
 
-.envelope.open .seal {
-  opacity: 0;
-}
+.envelope.open .seal { opacity: 0; }
 
 .hint {
   margin-top: 24px;
@@ -253,46 +245,74 @@ body {
   50% { opacity: .5; }
 }
 
-/* LETTER */
+/* FORMAL LETTER */
 
 .letter-screen {
   display: none;
-  width: min(570px, 92vw);
+  position: relative;
+  z-index: 3;
+  width: min(590px, 94vw);
   background: #fffaf0;
-  color: #354056;
-  border-radius: 8px;
-  padding: 34px 27px;
-  box-shadow: 0 15px 55px #0009;
+  color: #30394a;
+  border-radius: 3px;
+  padding: 36px 34px;
+  box-shadow: 0 18px 55px #000a;
   text-align: left;
-  line-height: 1.9;
+  line-height: 1.85;
   font-size: 16px;
   animation: appear .8s ease;
+  border: 1px solid #d8c9ac;
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.letter-screen::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #e5d9c3;
+  pointer-events: none;
 }
 
 .letter-screen h2 {
   text-align: center;
   font-weight: normal;
-  margin-bottom: 20px;
-  color: #5a5363;
+  font-size: 23px;
+  color: #50546a;
+  margin-bottom: 24px;
 }
 
 .letter-screen p {
-  margin-bottom: 15px;
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.letter-date {
+  text-align: right;
+  font-size: 13px;
+  color: #7b7d85;
+  margin-bottom: 22px !important;
+}
+
+.letter-greeting {
+  font-weight: bold;
+  margin-bottom: 14px !important;
+}
+
+.letter-closing {
+  margin-top: 24px;
 }
 
 .signature {
   text-align: right;
-  margin-top: 25px;
+  margin-top: 4px;
   font-style: italic;
 }
 
+/* COOKIE SECTION */
+
 .cookie-section {
   display: none;
+  position: relative;
+  z-index: 3;
   margin-top: 30px;
   animation: appear .8s ease;
 }
@@ -353,12 +373,16 @@ body {
   margin: 22px auto 0;
 }
 
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media(max-width: 480px) {
-  .sky { top: 13%; }
+  .flight { top: 13%; }
   .flag { width: 145px; font-size: 11px; }
-  .flight { animation-duration: 11s; }
-  .envelope { height: 170px; }
-  .letter-inside { height: 140px; }
+  .aircraft { width: 85px; }
+  .letter-screen { padding: 30px 22px; }
 }
 </style>
 </head>
@@ -367,29 +391,40 @@ body {
 
 <div class="stars"></div>
 
+<!-- AIRCRAFT AND FLAG ARE BEHIND THE CONTENT -->
+<div class="sky">
+  <div class="flight">
+    <div class="flag">Sorry Avni Ji 😭🙏</div>
+    <div class="tow-line"></div>
+
+    <!-- Stylised passenger aircraft silhouette -->
+    <svg class="aircraft" viewBox="0 0 160 100"
+         xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 46 L68 42 L91 8 Q96 2 101 5 L91 43
+               L143 46 Q153 48 143 53 L91 57
+               L101 94 Q96 98 91 92 L68 59 L12 55
+               Q3 52 12 46Z" fill="#e9edf6"/>
+      <path d="M68 42 L91 8 L101 5 L91 43Z" fill="#b7c5dc"/>
+      <path d="M68 59 L91 92 L101 94 L91 57Z" fill="#b7c5dc"/>
+      <path d="M30 49 L120 49" stroke="#9aa9c2" stroke-width="2"/>
+      <path d="M42 47 L42 53 M53 46 L53 54 M64 46 L64 54
+               M75 46 L75 54 M86 46 L86 54"
+            stroke="#9aa9c2" stroke-width="2"/>
+    </svg>
+  </div>
+</div>
+
 <button class="music" id="musicButton" onclick="toggleMusic()">♫ Music: Off</button>
 
-<main class="scene" id="mainScene">
+<main class="scene">
 
-  <div class="sky">
-    <div class="flight">
-      <div class="flag">Sorry Avni Ji 😭🙏</div>
-      <div class="flag-string"></div>
-      <svg class="plane" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
-        <path d="M5 29 L91 5 L70 53 L49 36 L34 47 L35 33 Z" fill="#e9edf6"/>
-        <path d="M49 36 L91 5 L35 33 Z" fill="#aebbd2"/>
-        <path d="M35 33 L5 29 L49 36" fill="#c7d2e6"/>
-      </svg>
-    </div>
-  </div>
-
-  <h1 class="heading" id="mainHeading">A Little Note for You ✨</h1>
-  <p class="subtitle" id="mainSubtitle">Some words I wanted to share.</p>
+  <h1 class="heading" id="mainHeading">A Letter for You ✨</h1>
+  <p class="subtitle" id="mainSubtitle">A few words I wanted to share.</p>
 
   <div class="envelope-area" id="envelopeArea">
     <div class="envelope" id="envelope" onclick="openEnvelope()">
       <div class="envelope-back"></div>
-      <div class="letter-inside">A little message, just for you...</div>
+      <div class="letter-inside">A personal letter, just for you...</div>
       <div class="envelope-flap"></div>
       <div class="envelope-front"></div>
       <div class="seal">✦</div>
@@ -399,8 +434,17 @@ body {
   <p class="hint" id="hint">Tap the envelope to open it</p>
 
   <section class="letter-screen" id="letterScreen">
-    <h2>Dear Avni Ji,</h2>
-    <p id="typedMessage"></p>
+    <h2>A Sincere Apology</h2>
+
+    <p class="letter-date">A little note for you</p>
+
+    <p class="letter-greeting">Dear Avni Ji,</p>
+
+    <p id="paragraphOne"></p>
+    <p id="paragraphTwo"></p>
+    <p id="paragraphThree"></p>
+
+    <p class="letter-closing" id="closing"></p>
     <p class="signature" id="signature"></p>
   </section>
 
@@ -408,10 +452,12 @@ body {
     <div class="cookie">🍪</div>
     <h2>A little cookie for you</h2>
     <p>Will you accept this apology cookie?</p>
+
     <div class="choices">
       <button class="choice" onclick="choose('accept')">Take the cookie 🍪</button>
       <button class="choice" onclick="choose('later')">Save it for later 🌷</button>
     </div>
+
     <p id="finishMessage"></p>
     <button class="replay" id="replayButton" onclick="replay()">↻ Read it again</button>
   </section>
@@ -425,14 +471,30 @@ const acceptLink =
 const laterLink =
 "https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8C%B7+Save+it+for+later...";
 
-const message =
-"I'm genuinely sorry if I've ever said or done anything that upset you. 😭 I never intended to hurt you or make things awkward between us. Sometimes I might joke around a little too much or say things without thinking, but that doesn't mean I don't value our friendship. I hope you know that I genuinely appreciate having you as a friend. So, please accept this little apology from me, Avni Ji. 😭 No hard feelings, okay?";
+const paragraphs = [
+  "I am writing this to sincerely apologise if anything I have said or done has upset you. I never intended to hurt you or make you feel uncomfortable, and I genuinely regret it if I did.",
+  "I realise that sometimes my jokes or words may not come across the way I intend them to. I should have been more thoughtful, and I will try to be more considerate in the future.",
+  "I truly value our friendship and appreciate the good moments we have shared. I hope we can leave any awkwardness behind, but please take all the time you need. There is no pressure to respond."
+];
 
 let opened = false;
 let typingTimer;
 let audioContext = null;
 let musicOn = false;
 let musicTimer = null;
+
+function typeText(element, text, speed, done) {
+  let i = 0;
+  element.textContent = "";
+  typingTimer = setInterval(() => {
+    element.textContent += text.charAt(i);
+    i++;
+    if (i >= text.length) {
+      clearInterval(typingTimer);
+      if (done) done();
+    }
+  }, speed);
+}
 
 function openEnvelope() {
   if (opened) return;
@@ -449,43 +511,29 @@ function openEnvelope() {
 
     const letter = document.getElementById("letterScreen");
     letter.style.display = "block";
-    typeMessage();
+
+    typeText(document.getElementById("paragraphOne"), paragraphs[0], 22, () => {
+      typeText(document.getElementById("paragraphTwo"), paragraphs[1], 22, () => {
+        typeText(document.getElementById("paragraphThree"), paragraphs[2], 22, () => {
+          document.getElementById("closing").textContent = "Yours sincerely,";
+          document.getElementById("signature").textContent = "Akif";
+          setTimeout(() => {
+            document.getElementById("cookieSection").style.display = "block";
+          }, 700);
+        });
+      });
+    });
   }, 1800);
-}
-
-function typeMessage() {
-  const target = document.getElementById("typedMessage");
-  const signature = document.getElementById("signature");
-  const text = message;
-  let i = 0;
-
-  target.textContent = "";
-  signature.textContent = "";
-
-  clearInterval(typingTimer);
-
-  typingTimer = setInterval(() => {
-    target.textContent += text.charAt(i);
-    i++;
-
-    if (i >= text.length) {
-      clearInterval(typingTimer);
-      signature.textContent = "Take care,\nYour friend 😭";
-      setTimeout(() => {
-        document.getElementById("cookieSection").style.display = "block";
-      }, 700);
-    }
-  }, 32);
 }
 
 function choose(option) {
   const link = option === "accept" ? acceptLink : laterLink;
-  const finish = document.getElementById("finishMessage");
 
-  finish.style.display = "block";
-  finish.textContent = "Your choice will open a short form. Please press Submit so your answer is recorded. 🌷";
+  document.getElementById("finishMessage").style.display = "block";
+  document.getElementById("finishMessage").textContent =
+    "Your choice will open a short form. Please press Submit so your answer is recorded. 🌷";
+
   document.getElementById("replayButton").style.display = "block";
-
   window.open(link, "_blank");
 }
 
@@ -501,7 +549,7 @@ function playNote(frequency, startTime, duration) {
   oscillator.frequency.value = frequency;
 
   gain.gain.setValueAtTime(0.0001, startTime);
-  gain.gain.exponentialRampToValueAtTime(0.07, startTime + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.055, startTime + 0.04);
   gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
   oscillator.connect(gain);
@@ -539,11 +587,8 @@ function stopMusic() {
 }
 
 function toggleMusic() {
-  if (musicOn) {
-    stopMusic();
-  } else {
-    startMusic();
-  }
+  if (musicOn) stopMusic();
+  else startMusic();
 }
 
 function replay() {
@@ -562,8 +607,9 @@ function replay() {
   document.getElementById("hint").textContent = "Tap the envelope to open it";
 
   document.getElementById("envelope").classList.remove("open");
-  document.getElementById("typedMessage").textContent = "";
-  document.getElementById("signature").textContent = "";
+
+  ["paragraphOne", "paragraphTwo", "paragraphThree", "closing", "signature"]
+    .forEach(id => document.getElementById(id).textContent = "");
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
