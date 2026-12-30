@@ -7,286 +7,392 @@
 <title>A Little Letter for Avni ♡</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  background:linear-gradient(145deg,#ffe3ef,#e9e5ff,#dff6ff);
+  color:#66536e;
+  text-align:center;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  overflow-x: hidden;
-  font-family: "Trebuchet MS", Arial, sans-serif;
-  background: linear-gradient(135deg, #ffe1ed, #e6e4ff, #dff7ff);
-  color: #594c68;
-  text-align: center;
+.background{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
 }
 
-.background {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
+.star{
+  position:absolute;
+  color:white;
+  font-size:22px;
+  animation:twinkle 2s infinite alternate;
 }
 
-.star {
-  position: absolute;
-  color: white;
-  font-size: 22px;
-  animation: twinkle 2s infinite alternate;
+@keyframes twinkle{
+  from{opacity:.3;transform:scale(.8)}
+  to{opacity:1;transform:scale(1.2)}
 }
 
-@keyframes twinkle {
-  from { opacity: .3; transform: scale(.8); }
-  to { opacity: 1; transform: scale(1.2); }
+/* AIRPLANE AND TRAILING BANNER */
+
+.flight-path{
+  position:relative;
+  width:100%;
+  height:155px;
+  overflow:hidden;
+  z-index:2;
 }
 
-/* AIRPLANE */
-
-.flight-path {
-  position: relative;
-  width: 100%;
-  height: 145px;
-  overflow: hidden;
-  z-index: 2;
+.aircraft{
+  position:absolute;
+  top:38px;
+  left:-370px;
+  display:flex;
+  align-items:center;
+  width:365px;
+  height:90px;
+  animation:flyAcross 17s linear infinite;
 }
 
-.airplane {
-  position: absolute;
-  top: 35px;
-  left: -190px;
-  width: 170px;
-  height: 90px;
-  display: flex;
-  align-items: center;
-  animation: fly 13s linear infinite;
+@keyframes flyAcross{
+  from{transform:translateX(0)}
+  to{transform:translateX(calc(100vw + 740px))}
 }
 
-@keyframes fly {
-  0% { left: -190px; }
-  100% { left: calc(100% + 190px); }
+.banner-rope{
+  width:24px;
+  height:2px;
+  background:#b77d9d;
+  flex-shrink:0;
 }
 
-.plane {
-  width: 100px;
-  height: 65px;
-  flex-shrink: 0;
+.banner{
+  width:145px;
+  height:42px;
+  background:linear-gradient(120deg,#fff,#ffe0ed);
+  border:2px solid #e9a5c5;
+  border-radius:5px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#c76e9c;
+  font-weight:bold;
+  font-size:16px;
+  box-shadow:0 4px 10px #b77d9d30;
+  transform:rotate(-2deg);
+  flex-shrink:0;
 }
 
-.flag {
-  width: 75px;
-  height: 35px;
-  background: #fff;
-  border: 2px solid #f2a9c8;
-  border-radius: 7px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 13px;
-  font-weight: bold;
-  color: #d66b9c;
-  transform: rotate(-5deg);
-  box-shadow: 0 3px 8px #0001;
-  margin-left: -4px;
+.plane{
+  width:190px;
+  height:95px;
+  flex-shrink:0;
 }
 
-/* NYAN CATS */
+/* PIXEL NYAN CATS */
 
-.cat-area {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
+.cat-area{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
 }
 
-.nyan {
-  position: absolute;
-  font-size: 35px;
-  animation: catFloat 5s ease-in-out infinite alternate;
+.nyan{
+  position:absolute;
+  display:flex;
+  align-items:center;
+  animation:nyanFly linear infinite;
 }
 
-.nyan.one { top: 35%; left: 5%; }
-.nyan.two { top: 68%; right: 6%; animation-delay: 1s; }
-.nyan.three { top: 82%; left: 17%; animation-delay: 2s; }
-
-@keyframes catFloat {
-  from { transform: translateY(0) rotate(-5deg); }
-  to { transform: translateY(-18px) rotate(5deg); }
+.nyan.one{
+  top:28%;
+  left:-180px;
+  animation-duration:19s;
 }
 
-/* MAIN CONTENT */
-
-main {
-  position: relative;
-  z-index: 3;
-  width: min(92%, 520px);
-  margin: 0 auto;
-  padding: 5px 0 50px;
+.nyan.two{
+  top:70%;
+  left:-180px;
+  animation-duration:25s;
+  animation-delay:-9s;
+  transform:scale(.8);
 }
 
-h1 {
-  font-size: clamp(25px, 6vw, 35px);
-  color: #bd719d;
-  margin: 0 0 8px;
+.nyan.three{
+  top:48%;
+  left:-180px;
+  animation-duration:22s;
+  animation-delay:-14s;
+  transform:scale(.65);
 }
 
-.subtitle {
-  font-size: 14px;
-  color: #81718e;
-  margin-bottom: 28px;
+@keyframes nyanFly{
+  from{left:-190px}
+  to{left:calc(100% + 190px)}
+}
+
+.rainbow{
+  display:flex;
+  flex-direction:column;
+  width:90px;
+  gap:0;
+  margin-right:-3px;
+}
+
+.rainbow span{
+  height:5px;
+  width:100%;
+}
+
+.rainbow span:nth-child(1){background:#ff6b81}
+.rainbow span:nth-child(2){background:#ffad5c}
+.rainbow span:nth-child(3){background:#ffe66d}
+.rainbow span:nth-child(4){background:#7bd88f}
+.rainbow span:nth-child(5){background:#68baff}
+.rainbow span:nth-child(6){background:#b78bfa}
+
+.pixel-cat{
+  width:62px;
+  height:48px;
+  position:relative;
+  image-rendering:pixelated;
+}
+
+.cat-body{
+  position:absolute;
+  left:13px;
+  top:9px;
+  width:43px;
+  height:34px;
+  background:#ff9bca;
+  border:4px solid #6c536e;
+  box-shadow:inset 0 -7px #e981b5;
+}
+
+.cat-body:before{
+  content:"";
+  position:absolute;
+  left:-10px;
+  top:-10px;
+  width:14px;
+  height:14px;
+  background:#ff9bca;
+  border:3px solid #6c536e;
+}
+
+.cat-body:after{
+  content:"";
+  position:absolute;
+  right:-10px;
+  top:-10px;
+  width:14px;
+  height:14px;
+  background:#ff9bca;
+  border:3px solid #6c536e;
+}
+
+.cat-face{
+  position:absolute;
+  top:18px;
+  left:24px;
+  z-index:2;
+  font-size:13px;
+  letter-spacing:3px;
+  color:#493d50;
+}
+
+.cat-pop{
+  position:absolute;
+  left:23px;
+  bottom:0;
+  width:30px;
+  height:8px;
+  background:#8b6659;
+  border:2px solid #6c536e;
+}
+
+/* CONTENT */
+
+main{
+  position:relative;
+  z-index:3;
+  width:min(92%,520px);
+  margin:auto;
+  padding:5px 0 45px;
+}
+
+h1{
+  font-size:clamp(25px,6vw,35px);
+  color:#bd719d;
+  margin:0 0 8px;
+}
+
+.subtitle{
+  font-size:14px;
+  color:#81718e;
+  margin-bottom:28px;
 }
 
 /* ENVELOPE */
 
-.envelope-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  padding: 25px 0;
+.envelope-stage{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  padding:25px 0;
 }
 
-.envelope {
-  position: relative;
-  width: 270px;
-  height: 175px;
-  background: #f7b8d0;
-  border-radius: 8px;
-  box-shadow: 0 12px 30px #9f779b35;
-  cursor: pointer;
-  transition: transform .3s;
+.envelope{
+  position:relative;
+  width:270px;
+  height:175px;
+  background:#f7b8d0;
+  border-radius:8px;
+  box-shadow:0 12px 30px #9f779b35;
+  cursor:pointer;
+  perspective:700px;
 }
 
-.envelope:hover {
-  transform: translateY(-5px);
+.envelope:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#ffd4e3;
+  clip-path:polygon(0 0,50% 58%,100% 0);
+  z-index:3;
+  transform-origin:top;
+  transition:transform .8s ease;
 }
 
-.envelope::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #ffd4e3;
-  clip-path: polygon(0 0, 50% 58%, 100% 0);
-  z-index: 3;
-  transform-origin: top;
-  transition: transform .8s ease;
+.envelope.open:before{
+  transform:rotateX(180deg);
 }
 
-.envelope.open::before {
-  transform: rotateX(180deg);
+.envelope:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#f4a9c5;
+  clip-path:polygon(0 100%,50% 42%,100% 100%);
+  z-index:4;
+  border-radius:0 0 8px 8px;
 }
 
-.envelope::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #f4a9c5;
-  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
-  z-index: 4;
-  border-radius: 0 0 8px 8px;
+.heart{
+  position:absolute;
+  z-index:5;
+  top:68px;
+  left:0;
+  right:0;
+  font-size:32px;
 }
 
-.heart {
-  position: absolute;
-  z-index: 5;
-  top: 68px;
-  left: 0;
-  right: 0;
-  font-size: 32px;
+.tap-text{
+  font-size:14px;
+  color:#9a6685;
 }
 
-.tap-text {
-  font-size: 14px;
-  color: #9a6685;
+/* LETTER - INDEPENDENT SCREEN */
+
+.letter-stage{
+  display:none;
+  padding:10px 0 30px;
+  animation:appear .8s ease;
 }
 
-/* LETTER: SEPARATE STAGE */
-
-.letter-stage {
-  display: none;
-  padding: 10px 0 30px;
-  animation: appear .8s ease;
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.letter{
+  background:#fffdf9;
+  border:1px solid #f3d9e5;
+  border-radius:12px;
+  padding:28px 25px;
+  text-align:left;
+  box-shadow:0 12px 35px #9f779b25;
+  line-height:1.8;
+  min-height:260px;
 }
 
-.letter {
-  background: #fffdf9;
-  border: 1px solid #f3d9e5;
-  border-radius: 12px;
-  padding: 28px 25px;
-  text-align: left;
-  box-shadow: 0 12px 35px #9f779b25;
-  line-height: 1.8;
-  min-height: 260px;
+.letter h2{
+  text-align:center;
+  color:#bd719d;
+  font-size:23px;
+  margin-top:0;
 }
 
-.letter h2 {
-  text-align: center;
-  color: #bd719d;
-  font-size: 23px;
-  margin-top: 0;
+.greeting{
+  font-weight:bold;
+  color:#a66b91;
 }
 
-.greeting {
-  font-weight: bold;
-  color: #a66b91;
+.message{
+  white-space:pre-line;
+  font-size:15px;
 }
 
-.message {
-  white-space: pre-line;
-  font-size: 15px;
+.signature{
+  text-align:right;
+  margin-top:25px;
+  color:#b46e99;
+  font-weight:bold;
 }
 
-.signature {
-  text-align: right;
-  margin-top: 25px;
-  color: #b46e99;
-  font-weight: bold;
+.choice-btn,.replay-btn{
+  border:none;
+  background:#e9a9c6;
+  color:white;
+  padding:12px 22px;
+  border-radius:25px;
+  font-size:14px;
+  cursor:pointer;
+  margin:8px 4px;
+  box-shadow:0 4px 10px #0001;
+  transition:.2s;
 }
 
-.reveal-btn, .choice-btn, .replay-btn {
-  border: none;
-  background: #e9a9c6;
-  color: white;
-  padding: 12px 22px;
-  border-radius: 25px;
-  font-size: 14px;
-  cursor: pointer;
-  margin-top: 15px;
-  box-shadow: 0 4px 10px #0001;
-  transition: .2s;
+.choice-btn:hover,.replay-btn:hover{
+  background:#d98bb1;
+  transform:translateY(-2px);
 }
 
-.reveal-btn:hover, .choice-btn:hover, .replay-btn:hover {
-  background: #d98bb1;
-  transform: translateY(-2px);
+.choices{
+  text-align:center;
+  margin-top:25px;
+  padding-top:15px;
+  border-top:1px dashed #e8c7d8;
 }
 
-.choices {
-  text-align: center;
-  margin-top: 25px;
-  padding-top: 15px;
-  border-top: 1px dashed #e8c7d8;
+#response{
+  text-align:center;
+  color:#b46e99;
+  font-weight:bold;
+  min-height:24px;
 }
 
-#response {
-  text-align: center;
-  color: #b46e99;
-  font-weight: bold;
-  min-height: 24px;
+footer{
+  position:relative;
+  z-index:3;
+  padding:10px 0 25px;
+  font-size:12px;
+  color:#987f9e;
 }
 
-footer {
-  position: relative;
-  z-index: 3;
-  padding: 10px 0 25px;
-  font-size: 12px;
-  color: #987f9e;
+@media(max-width:480px){
+  .flight-path{height:125px}
+  .aircraft{top:25px}
+  .letter{padding:23px 19px}
 }
 </style>
 </head>
@@ -299,39 +405,136 @@ footer {
   <span class="star" style="top:70%;left:40%">✦</span>
   <span class="star" style="top:50%;right:25%">✧</span>
   <span class="star" style="top:88%;right:35%">✦</span>
+  <span class="star" style="top:18%;right:40%">✧</span>
 </div>
 
 <div class="cat-area">
-  <div class="nyan one">🐱</div>
-  <div class="nyan two">🐱</div>
-  <div class="nyan three">🐱</div>
+
+  <div class="nyan one">
+    <div class="rainbow">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+    <div class="pixel-cat">
+      <div class="cat-body"></div>
+      <div class="cat-face">••</div>
+      <div class="cat-pop"></div>
+    </div>
+  </div>
+
+  <div class="nyan two">
+    <div class="rainbow">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+    <div class="pixel-cat">
+      <div class="cat-body"></div>
+      <div class="cat-face">••</div>
+      <div class="cat-pop"></div>
+    </div>
+  </div>
+
+  <div class="nyan three">
+    <div class="rainbow">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+    <div class="pixel-cat">
+      <div class="cat-body"></div>
+      <div class="cat-face">••</div>
+      <div class="cat-pop"></div>
+    </div>
+  </div>
+
 </div>
 
+<!-- AIRPLANE -->
+
 <div class="flight-path">
-  <div class="airplane">
-    <svg class="plane" viewBox="0 0 120 75" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 36 L108 27 Q116 27 110 34 L72 44 L53 67 L42 67 L49 45 L22 49 L14 59 L6 58 L12 42 L4 39 Q1 37 8 36Z" fill="#fff" stroke="#d58bac" stroke-width="2"/>
-      <path d="M49 35 L65 8 L77 8 L69 35" fill="#f4b4d0" stroke="#d58bac" stroke-width="2"/>
-      <path d="M48 44 L63 61 L73 61 L65 42" fill="#f4b4d0" stroke="#d58bac" stroke-width="2"/>
-      <circle cx="91" cy="32" r="2" fill="#d58bac"/>
+  <div class="aircraft">
+
+    <div class="banner">AVNI ♡</div>
+    <div class="banner-rope"></div>
+
+    <svg class="plane" viewBox="0 0 220 110"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <!-- Main fuselage -->
+      <path d="M8 51
+      Q15 43 35 42
+      L185 42
+      Q205 42 211 52
+      Q205 62 185 62
+      L35 62
+      Q15 61 8 51Z"
+      fill="#fff" stroke="#9b86a7" stroke-width="2"/>
+
+      <!-- Tail -->
+      <path d="M37 44 L22 15 L43 15 L69 44Z"
+      fill="#e9a9c6" stroke="#9b86a7" stroke-width="2"/>
+
+      <path d="M37 60 L23 87 L44 87 L68 60Z"
+      fill="#e9a9c6" stroke="#9b86a7" stroke-width="2"/>
+
+      <!-- Wings -->
+      <path d="M90 44 L119 9 L146 9 L132 44Z"
+      fill="#d8c9f2" stroke="#9b86a7" stroke-width="2"/>
+
+      <path d="M90 60 L119 94 L146 94 L132 60Z"
+      fill="#d8c9f2" stroke="#9b86a7" stroke-width="2"/>
+
+      <!-- Windows -->
+      <g fill="#9ecbe7">
+        <circle cx="68" cy="51" r="3"/>
+        <circle cx="82" cy="51" r="3"/>
+        <circle cx="96" cy="51" r="3"/>
+        <circle cx="110" cy="51" r="3"/>
+        <circle cx="124" cy="51" r="3"/>
+        <circle cx="138" cy="51" r="3"/>
+        <circle cx="152" cy="51" r="3"/>
+        <circle cx="166" cy="51" r="3"/>
+      </g>
+
+      <!-- Cockpit -->
+      <path d="M187 44 Q204 45 208 51
+      Q203 57 187 59Z" fill="#a9d8f2"/>
+
+      <!-- Engines -->
+      <ellipse cx="119" cy="68" rx="12" ry="5"
+      fill="#c8b5dc" stroke="#9b86a7" stroke-width="1.5"/>
+
+      <ellipse cx="119" cy="35" rx="12" ry="5"
+      fill="#c8b5dc" stroke="#9b86a7" stroke-width="1.5"/>
+
     </svg>
-    <div class="flag">AVNI ♡</div>
+
   </div>
 </div>
 
 <main>
+
   <h1>A Little Letter for Avni ♡</h1>
-  <p class="subtitle">A tiny message, delivered with a little effort ✨</p>
+  <p class="subtitle">
+    A tiny message, delivered with a little effort ✨
+  </p>
 
   <section class="envelope-stage" id="envelopeStage">
-    <div class="envelope" id="envelope" onclick="openEnvelope()">
+
+    <div class="envelope" id="envelope"
+         onclick="openEnvelope()">
       <div class="heart">💌</div>
     </div>
-    <p class="tap-text">A letter is waiting for you... tap the envelope ♡</p>
+
+    <p class="tap-text">
+      A letter is waiting for you... tap the envelope ♡
+    </p>
+
   </section>
 
   <section class="letter-stage" id="letterStage">
+
     <div class="letter">
+
       <h2>A Little Apology</h2>
 
       <p class="greeting">Dear Avni Ji,</p>
@@ -340,26 +543,47 @@ footer {
         There's something I wanted to say...
       </div>
 
-      <div class="signature" id="signature" style="display:none">
+      <div class="signature" id="signature"
+           style="display:none">
         Yours sincerely,<br>
         Akif 😭
       </div>
 
-      <div class="choices" id="choices" style="display:none">
+      <div class="choices" id="choices"
+           style="display:none">
+
         <p>So... can we be good? 🥹</p>
-        <button class="choice-btn" onclick="reply('accepted')">It's okay ♡</button>
-        <button class="choice-btn" onclick="reply('later')">Give me a moment</button>
+
+        <button class="choice-btn"
+                onclick="reply('accepted')">
+          It's okay ♡
+        </button>
+
+        <button class="choice-btn"
+                onclick="reply('later')">
+          Give me a moment
+        </button>
+
         <p id="response"></p>
+
       </div>
     </div>
 
-    <button class="replay-btn" onclick="location.reload()">Read again ↻</button>
+    <button class="replay-btn"
+            onclick="location.reload()">
+      Read again ↻
+    </button>
+
   </section>
+
 </main>
 
-<footer>Made with a little kindness and lots of Nyan Cats ♡</footer>
+<footer>
+  Made with a little kindness and lots of Nyan Cats ♡
+</footer>
 
 <script>
+
 const apology = `I just wanted to say I'm genuinely sorry if I've ever said or done anything that upset you. 😭
 
 I never intended to hurt you or make things awkward between us.
@@ -372,65 +596,84 @@ So please accept this little apology from me, Avni Ji. 🥹
 
 No hard feelings, okay?`;
 
-function openEnvelope() {
-  const envelope = document.getElementById("envelope");
-  const envelopeStage = document.getElementById("envelopeStage");
-  const letterStage = document.getElementById("letterStage");
+let typingTimer;
+
+function openEnvelope(){
+
+  const envelope =
+    document.getElementById("envelope");
+
+  const envelopeStage =
+    document.getElementById("envelopeStage");
+
+  const letterStage =
+    document.getElementById("letterStage");
 
   envelope.classList.add("open");
 
-  setTimeout(() => {
-    envelopeStage.style.display = "none";
-    letterStage.style.display = "block";
-  }, 1000);
+  setTimeout(()=>{
+
+    envelopeStage.style.display="none";
+    letterStage.style.display="block";
+
+    revealMessage();
+
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+
+  },1000);
 }
 
-let typingTimer;
+function revealMessage(){
 
-function revealMessage() {
-  const message = document.getElementById("message");
-  const signature = document.getElementById("signature");
-  const choices = document.getElementById("choices");
+  const message =
+    document.getElementById("message");
 
-  message.textContent = "";
-  let i = 0;
+  const signature =
+    document.getElementById("signature");
+
+  const choices =
+    document.getElementById("choices");
+
+  message.textContent="";
+
+  let i=0;
 
   clearInterval(typingTimer);
 
-  typingTimer = setInterval(() => {
-    message.textContent += apology.charAt(i);
+  typingTimer=setInterval(()=>{
+
+    message.textContent+=apology.charAt(i);
     i++;
 
-    if (i >= apology.length) {
+    if(i>=apology.length){
+
       clearInterval(typingTimer);
-      signature.style.display = "block";
-      choices.style.display = "block";
+
+      signature.style.display="block";
+      choices.style.display="block";
     }
-  }, 25);
+
+  },25);
 }
 
-// Start typing when the letter appears.
-const observer = new MutationObserver(() => {
-  if (document.getElementById("letterStage").style.display === "block") {
-    observer.disconnect();
-    revealMessage();
+function reply(choice){
+
+  const response =
+    document.getElementById("response");
+
+  if(choice==="accepted"){
+    response.textContent=
+      "Thank you, Avni Ji! 🥹♡";
   }
-});
-
-observer.observe(document.getElementById("letterStage"), {
-  attributes: true,
-  attributeFilter: ["style"]
-});
-
-function reply(choice) {
-  const response = document.getElementById("response");
-
-  if (choice === "accepted") {
-    response.textContent = "Thank you, Avni Ji! 🥹♡";
-  } else {
-    response.textContent = "Of course, take your time. ♡";
+  else{
+    response.textContent=
+      "Of course, take your time. ♡";
   }
 }
+
 </script>
 
 </body>
