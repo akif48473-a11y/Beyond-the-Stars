@@ -14,12 +14,12 @@ body{
   min-height:100vh;
   overflow-x:hidden;
   font-family:"Trebuchet MS",Arial,sans-serif;
-  background:linear-gradient(145deg,#ffe3ef,#e9e5ff,#dff6ff);
   color:#66536e;
   text-align:center;
+  background:linear-gradient(135deg,#ffe6f0,#e9e5ff,#dff5ff);
 }
 
-.background{
+.sky{
   position:fixed;
   inset:0;
   overflow:hidden;
@@ -30,74 +30,71 @@ body{
 .star{
   position:absolute;
   color:white;
-  font-size:22px;
-  animation:twinkle 2s infinite alternate;
+  animation:twinkle 2s ease-in-out infinite alternate;
 }
-
 @keyframes twinkle{
-  from{opacity:.3;transform:scale(.8)}
+  from{opacity:.25;transform:scale(.7)}
   to{opacity:1;transform:scale(1.2)}
 }
 
-/* AIRPLANE AND TRAILING BANNER */
+/* PASSENGER AIRPLANE */
 
-.flight-path{
+.flight{
   position:relative;
-  width:100%;
-  height:155px;
+  height:165px;
   overflow:hidden;
   z-index:2;
+  pointer-events:none;
 }
 
 .aircraft{
   position:absolute;
-  top:38px;
-  left:-370px;
+  left:-490px;
+  top:22px;
   display:flex;
   align-items:center;
-  width:365px;
-  height:90px;
-  animation:flyAcross 17s linear infinite;
+  animation:fly 19s linear infinite;
 }
 
-@keyframes flyAcross{
+@keyframes fly{
   from{transform:translateX(0)}
-  to{transform:translateX(calc(100vw + 740px))}
+  to{transform:translateX(calc(100vw + 1000px))}
 }
 
-.banner-rope{
-  width:24px;
+.jet{
+  width:270px;
+  height:125px;
+  flex:none;
+  overflow:visible;
+}
+
+.towline{
+  width:48px;
   height:2px;
-  background:#b77d9d;
-  flex-shrink:0;
+  background:#a77d9c;
+  flex:none;
 }
 
-.banner{
+.flag{
   width:145px;
   height:42px;
-  background:linear-gradient(120deg,#fff,#ffe0ed);
-  border:2px solid #e9a5c5;
-  border-radius:5px;
   display:flex;
   align-items:center;
   justify-content:center;
-  color:#c76e9c;
+  border:2px solid #e7a3c2;
+  border-radius:5px;
+  background:linear-gradient(120deg,#fff,#ffe2ef);
+  color:#bd719b;
   font-weight:bold;
   font-size:16px;
-  box-shadow:0 4px 10px #b77d9d30;
-  transform:rotate(-2deg);
-  flex-shrink:0;
+  box-shadow:0 4px 12px #a77d9c35;
+  transform:rotate(2deg);
+  flex:none;
 }
 
-.plane{
-  width:190px;
-  height:95px;
-  flex-shrink:0;
-}
+/* ACTUAL PIXEL-ART NYAN CATS */
 
-/* PIXEL NYAN CATS */
-
-.cat-area{
+.cat-layer{
   position:fixed;
   inset:0;
   overflow:hidden;
@@ -109,223 +106,214 @@ body{
   position:absolute;
   display:flex;
   align-items:center;
-  animation:nyanFly linear infinite;
+  animation:nyan-flight linear infinite;
 }
 
-.nyan.one{
-  top:28%;
-  left:-180px;
-  animation-duration:19s;
+.nyan-a{
+  top:27%;
+  left:-210px;
+  animation-duration:21s;
 }
-
-.nyan.two{
-  top:70%;
-  left:-180px;
-  animation-duration:25s;
-  animation-delay:-9s;
+.nyan-b{
+  top:68%;
+  left:-210px;
   transform:scale(.8);
+  animation-duration:26s;
+  animation-delay:-11s;
 }
-
-.nyan.three{
+.nyan-c{
   top:48%;
-  left:-180px;
-  animation-duration:22s;
-  animation-delay:-14s;
+  left:-210px;
   transform:scale(.65);
+  animation-duration:23s;
+  animation-delay:-16s;
 }
 
-@keyframes nyanFly{
-  from{left:-190px}
-  to{left:calc(100% + 190px)}
+@keyframes nyan-flight{
+  from{left:-210px}
+  to{left:calc(100% + 210px)}
 }
 
-.rainbow{
+.nyan svg{
+  width:125px;
+  height:95px;
+  overflow:visible;
+  image-rendering:pixelated;
+  flex:none;
+}
+
+.rainbow-trail{
+  width:100px;
+  height:48px;
   display:flex;
   flex-direction:column;
-  width:90px;
+  justify-content:center;
   gap:0;
-  margin-right:-3px;
+  margin-right:-4px;
+  animation:trail-bounce .22s steps(2) infinite alternate;
 }
 
-.rainbow span{
-  height:5px;
-  width:100%;
+.rainbow-trail span{height:8px;width:100%}
+.rainbow-trail span:nth-child(1){background:#ff5555}
+.rainbow-trail span:nth-child(2){background:#ff9d38}
+.rainbow-trail span:nth-child(3){background:#ffe34f}
+.rainbow-trail span:nth-child(4){background:#55d879}
+.rainbow-trail span:nth-child(5){background:#4eaeff}
+.rainbow-trail span:nth-child(6){background:#a66cff}
+
+@keyframes trail-bounce{
+  from{transform:translateY(-3px)}
+  to{transform:translateY(3px)}
 }
 
-.rainbow span:nth-child(1){background:#ff6b81}
-.rainbow span:nth-child(2){background:#ffad5c}
-.rainbow span:nth-child(3){background:#ffe66d}
-.rainbow span:nth-child(4){background:#7bd88f}
-.rainbow span:nth-child(5){background:#68baff}
-.rainbow span:nth-child(6){background:#b78bfa}
-
-.pixel-cat{
-  width:62px;
-  height:48px;
-  position:relative;
-  image-rendering:pixelated;
-}
-
-.cat-body{
-  position:absolute;
-  left:13px;
-  top:9px;
-  width:43px;
-  height:34px;
-  background:#ff9bca;
-  border:4px solid #6c536e;
-  box-shadow:inset 0 -7px #e981b5;
-}
-
-.cat-body:before{
-  content:"";
-  position:absolute;
-  left:-10px;
-  top:-10px;
-  width:14px;
-  height:14px;
-  background:#ff9bca;
-  border:3px solid #6c536e;
-}
-
-.cat-body:after{
-  content:"";
-  position:absolute;
-  right:-10px;
-  top:-10px;
-  width:14px;
-  height:14px;
-  background:#ff9bca;
-  border:3px solid #6c536e;
-}
-
-.cat-face{
-  position:absolute;
-  top:18px;
-  left:24px;
-  z-index:2;
-  font-size:13px;
-  letter-spacing:3px;
-  color:#493d50;
-}
-
-.cat-pop{
-  position:absolute;
-  left:23px;
-  bottom:0;
-  width:30px;
-  height:8px;
-  background:#8b6659;
-  border:2px solid #6c536e;
-}
-
-/* CONTENT */
+/* PAGE CONTENT */
 
 main{
   position:relative;
   z-index:3;
   width:min(92%,520px);
   margin:auto;
-  padding:5px 0 45px;
+  padding:0 0 35px;
 }
 
 h1{
-  font-size:clamp(25px,6vw,35px);
   color:#bd719d;
+  font-size:clamp(25px,6vw,35px);
   margin:0 0 8px;
 }
 
 .subtitle{
   font-size:14px;
-  color:#81718e;
-  margin-bottom:28px;
+  color:#87758e;
+  margin-bottom:25px;
 }
 
-/* ENVELOPE */
+/* ENVELOPE ANIMATION */
 
 .envelope-stage{
   display:flex;
   flex-direction:column;
   align-items:center;
+  padding:24px 0 35px;
   gap:18px;
-  padding:25px 0;
 }
 
 .envelope{
   position:relative;
-  width:270px;
-  height:175px;
-  background:#f7b8d0;
-  border-radius:8px;
-  box-shadow:0 12px 30px #9f779b35;
+  width:285px;
+  height:190px;
   cursor:pointer;
-  perspective:700px;
+  filter:drop-shadow(0 12px 15px #9d779c35);
+  transition:transform .3s;
 }
 
-.envelope:before{
-  content:"";
+.envelope:hover{transform:translateY(-4px)}
+
+.env-back{
   position:absolute;
   inset:0;
-  background:#ffd4e3;
-  clip-path:polygon(0 0,50% 58%,100% 0);
+  background:#e99fbd;
+  border-radius:8px;
+}
+
+.letter-inside{
+  position:absolute;
+  left:19px;
+  bottom:8px;
+  width:247px;
+  height:155px;
+  background:#fffdf8;
+  border:1px solid #efd9e4;
+  border-radius:5px;
+  transition:transform 1.2s ease;
+}
+
+.letter-inside:before{
+  content:"A little note for you ♡";
+  display:block;
+  padding-top:22px;
+  color:#c17b9e;
+  font-family:Georgia,serif;
+  font-size:14px;
+}
+
+.env-front{
+  position:absolute;
+  inset:0;
+  background:#f5b6cf;
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+  border-radius:8px;
   z-index:3;
-  transform-origin:top;
-  transition:transform .8s ease;
 }
 
-.envelope.open:before{
-  transform:rotateX(180deg);
-}
-
-.envelope:after{
-  content:"";
+.env-flap{
   position:absolute;
   inset:0;
-  background:#f4a9c5;
-  clip-path:polygon(0 100%,50% 42%,100% 100%);
+  background:#ffd8e6;
+  clip-path:polygon(0 0,100% 0,50% 59%);
+  transform-origin:top;
+  transition:transform 1s ease;
   z-index:4;
-  border-radius:0 0 8px 8px;
 }
 
-.heart{
+.seal{
   position:absolute;
-  z-index:5;
-  top:68px;
+  top:76px;
   left:0;
   right:0;
-  font-size:32px;
+  z-index:5;
+  font-size:34px;
+  transition:opacity .3s;
+}
+
+.envelope.open .env-flap{
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+.envelope.open .seal{opacity:0}
+
+.envelope.open .letter-inside{
+  transform:translateY(-105px);
 }
 
 .tap-text{
   font-size:14px;
-  color:#9a6685;
+  color:#9b6b89;
+  animation:gentle-pulse 1.6s infinite alternate;
 }
 
-/* LETTER - INDEPENDENT SCREEN */
+@keyframes gentle-pulse{
+  from{opacity:.55}
+  to{opacity:1}
+}
+
+/* LETTER SCREEN */
 
 .letter-stage{
   display:none;
-  padding:10px 0 30px;
-  animation:appear .8s ease;
+  padding:8px 0 30px;
 }
 
-@keyframes appear{
-  from{opacity:0;transform:translateY(20px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.letter{
+.paper{
   background:#fffdf9;
-  border:1px solid #f3d9e5;
-  border-radius:12px;
+  border:1px solid #f0d8e4;
+  border-radius:10px;
   padding:28px 25px;
   text-align:left;
   box-shadow:0 12px 35px #9f779b25;
   line-height:1.8;
-  min-height:260px;
+  transform-origin:top center;
+  animation:unfold 1.2s cubic-bezier(.2,.8,.2,1) both;
 }
 
-.letter h2{
+@keyframes unfold{
+  0%{opacity:0;transform:perspective(800px) rotateX(-65deg) scaleY(.5)}
+  60%{opacity:1;transform:perspective(800px) rotateX(8deg) scaleY(1.03)}
+  100%{opacity:1;transform:perspective(800px) rotateX(0) scaleY(1)}
+}
+
+.paper h2{
   text-align:center;
   color:#bd719d;
   font-size:23px;
@@ -333,20 +321,37 @@ h1{
 }
 
 .greeting{
-  font-weight:bold;
   color:#a66b91;
+  font-weight:bold;
 }
 
 .message{
   white-space:pre-line;
   font-size:15px;
+  min-height:200px;
 }
 
 .signature{
+  display:none;
   text-align:right;
-  margin-top:25px;
+  margin-top:24px;
   color:#b46e99;
   font-weight:bold;
+  animation:fade-in 1s ease both;
+}
+
+@keyframes fade-in{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.choices{
+  display:none;
+  text-align:center;
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px dashed #e8c7d8;
+  animation:fade-in .8s ease both;
 }
 
 .choice-btn,.replay-btn{
@@ -358,7 +363,6 @@ h1{
   font-size:14px;
   cursor:pointer;
   margin:8px 4px;
-  box-shadow:0 4px 10px #0001;
   transition:.2s;
 }
 
@@ -367,18 +371,10 @@ h1{
   transform:translateY(-2px);
 }
 
-.choices{
-  text-align:center;
-  margin-top:25px;
-  padding-top:15px;
-  border-top:1px dashed #e8c7d8;
-}
-
 #response{
-  text-align:center;
+  min-height:24px;
   color:#b46e99;
   font-weight:bold;
-  min-height:24px;
 }
 
 footer{
@@ -390,123 +386,206 @@ footer{
 }
 
 @media(max-width:480px){
-  .flight-path{height:125px}
-  .aircraft{top:25px}
-  .letter{padding:23px 19px}
+  .flight{height:140px}
+  .aircraft{top:15px}
+  .jet{width:225px}
+  .paper{padding:23px 19px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="background">
+<div class="sky">
   <span class="star" style="top:12%;left:15%">✦</span>
   <span class="star" style="top:28%;right:13%">✧</span>
   <span class="star" style="top:70%;left:40%">✦</span>
   <span class="star" style="top:50%;right:25%">✧</span>
   <span class="star" style="top:88%;right:35%">✦</span>
   <span class="star" style="top:18%;right:40%">✧</span>
+  <span class="star" style="top:60%;left:8%">✧</span>
 </div>
 
-<div class="cat-area">
+<!-- NYAN CATS -->
 
-  <div class="nyan one">
-    <div class="rainbow">
+<div class="cat-layer">
+
+  <div class="nyan nyan-a">
+    <div class="rainbow-trail">
       <span></span><span></span><span></span>
       <span></span><span></span><span></span>
     </div>
-    <div class="pixel-cat">
-      <div class="cat-body"></div>
-      <div class="cat-face">••</div>
-      <div class="cat-pop"></div>
-    </div>
+    <svg viewBox="0 0 125 95" xmlns="http://www.w3.org/2000/svg">
+      <!-- legs -->
+      <g fill="#888" stroke="#555" stroke-width="2">
+        <rect x="35" y="67" width="12" height="13"/>
+        <rect x="67" y="67" width="12" height="13"/>
+        <rect x="42" y="75" width="12" height="8"/>
+        <rect x="73" y="75" width="12" height="8"/>
+      </g>
+      <!-- pop tart body -->
+      <rect x="24" y="27" width="61" height="45" fill="#f2b17d" stroke="#735d66" stroke-width="3"/>
+      <rect x="29" y="32" width="51" height="35" fill="#ff9ebc"/>
+      <!-- sprinkles -->
+      <g stroke-width="3" stroke-linecap="square">
+        <path d="M37 40h5 M57 38h5 M68 49h5 M43 57h5 M59 60h5" stroke="#fff16a"/>
+        <path d="M48 43h5 M72 57h4 M35 52h4" stroke="#8de9ff"/>
+      </g>
+      <!-- cat head -->
+      <path d="M75 30 L77 8 L91 21 Q105 15 116 29 L119 55 Q113 70 91 69 L77 59Z"
+        fill="#999" stroke="#555" stroke-width="3"/>
+      <!-- ears -->
+      <path d="M77 20 L78 7 L91 20 M102 19 L113 11 L113 27"
+        fill="#999" stroke="#555" stroke-width="3"/>
+      <!-- face -->
+      <g fill="#333">
+        <rect x="91" y="34" width="4" height="6"/>
+        <rect x="108" y="34" width="4" height="6"/>
+      </g>
+      <path d="M98 47 Q102 52 106 47" fill="none" stroke="#555" stroke-width="2"/>
+      <path d="M88 46h7 M110 46h7" stroke="#555" stroke-width="1.5"/>
+      <!-- tail -->
+      <path d="M24 48 Q12 36 9 48 Q8 57 20 57" fill="none" stroke="#777" stroke-width="6"/>
+    </svg>
   </div>
 
-  <div class="nyan two">
-    <div class="rainbow">
+  <div class="nyan nyan-b">
+    <div class="rainbow-trail">
       <span></span><span></span><span></span>
       <span></span><span></span><span></span>
     </div>
-    <div class="pixel-cat">
-      <div class="cat-body"></div>
-      <div class="cat-face">••</div>
-      <div class="cat-pop"></div>
-    </div>
+    <svg viewBox="0 0 125 95" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#888" stroke="#555" stroke-width="2">
+        <rect x="35" y="67" width="12" height="13"/>
+        <rect x="67" y="67" width="12" height="13"/>
+        <rect x="42" y="75" width="12" height="8"/>
+        <rect x="73" y="75" width="12" height="8"/>
+      </g>
+      <rect x="24" y="27" width="61" height="45" fill="#f2b17d" stroke="#735d66" stroke-width="3"/>
+      <rect x="29" y="32" width="51" height="35" fill="#ff9ebc"/>
+      <g stroke-width="3" stroke-linecap="square">
+        <path d="M37 40h5 M57 38h5 M68 49h5 M43 57h5 M59 60h5" stroke="#fff16a"/>
+        <path d="M48 43h5 M72 57h4 M35 52h4" stroke="#8de9ff"/>
+      </g>
+      <path d="M75 30 L77 8 L91 21 Q105 15 116 29 L119 55 Q113 70 91 69 L77 59Z"
+        fill="#999" stroke="#555" stroke-width="3"/>
+      <path d="M77 20 L78 7 L91 20 M102 19 L113 11 L113 27"
+        fill="#999" stroke="#555" stroke-width="3"/>
+      <g fill="#333">
+        <rect x="91" y="34" width="4" height="6"/>
+        <rect x="108" y="34" width="4" height="6"/>
+      </g>
+      <path d="M98 47 Q102 52 106 47" fill="none" stroke="#555" stroke-width="2"/>
+      <path d="M88 46h7 M110 46h7" stroke="#555" stroke-width="1.5"/>
+      <path d="M24 48 Q12 36 9 48 Q8 57 20 57" fill="none" stroke="#777" stroke-width="6"/>
+    </svg>
   </div>
 
-  <div class="nyan three">
-    <div class="rainbow">
+  <div class="nyan nyan-c">
+    <div class="rainbow-trail">
       <span></span><span></span><span></span>
       <span></span><span></span><span></span>
     </div>
-    <div class="pixel-cat">
-      <div class="cat-body"></div>
-      <div class="cat-face">••</div>
-      <div class="cat-pop"></div>
-    </div>
+    <svg viewBox="0 0 125 95" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#888" stroke="#555" stroke-width="2">
+        <rect x="35" y="67" width="12" height="13"/>
+        <rect x="67" y="67" width="12" height="13"/>
+        <rect x="42" y="75" width="12" height="8"/>
+        <rect x="73" y="75" width="12" height="8"/>
+      </g>
+      <rect x="24" y="27" width="61" height="45" fill="#f2b17d" stroke="#735d66" stroke-width="3"/>
+      <rect x="29" y="32" width="51" height="35" fill="#ff9ebc"/>
+      <g stroke-width="3" stroke-linecap="square">
+        <path d="M37 40h5 M57 38h5 M68 49h5 M43 57h5 M59 60h5" stroke="#fff16a"/>
+        <path d="M48 43h5 M72 57h4 M35 52h4" stroke="#8de9ff"/>
+      </g>
+      <path d="M75 30 L77 8 L91 21 Q105 15 116 29 L119 55 Q113 70 91 69 L77 59Z"
+        fill="#999" stroke="#555" stroke-width="3"/>
+      <path d="M77 20 L78 7 L91 20 M102 19 L113 11 L113 27"
+        fill="#999" stroke="#555" stroke-width="3"/>
+      <g fill="#333">
+        <rect x="91" y="34" width="4" height="6"/>
+        <rect x="108" y="34" width="4" height="6"/>
+      </g>
+      <path d="M98 47 Q102 52 106 47" fill="none" stroke="#555" stroke-width="2"/>
+      <path d="M88 46h7 M110 46h7" stroke="#555" stroke-width="1.5"/>
+      <path d="M24 48 Q12 36 9 48 Q8 57 20 57" fill="none" stroke="#777" stroke-width="6"/>
+    </svg>
   </div>
 
 </div>
 
-<!-- AIRPLANE -->
+<!-- PASSENGER JET AND BANNER -->
 
-<div class="flight-path">
+<div class="flight">
   <div class="aircraft">
 
-    <div class="banner">AVNI ♡</div>
-    <div class="banner-rope"></div>
-
-    <svg class="plane" viewBox="0 0 220 110"
+    <svg class="jet" viewBox="0 0 300 130"
          xmlns="http://www.w3.org/2000/svg">
 
-      <!-- Main fuselage -->
-      <path d="M8 51
-      Q15 43 35 42
-      L185 42
-      Q205 42 211 52
-      Q205 62 185 62
-      L35 62
-      Q15 61 8 51Z"
-      fill="#fff" stroke="#9b86a7" stroke-width="2"/>
+      <!-- rear tail -->
+      <path d="M49 55 L29 10 L53 10 L83 56Z"
+        fill="#d9c6e8" stroke="#82738d" stroke-width="2"/>
+      <path d="M50 70 L29 116 L54 116 L84 69Z"
+        fill="#d9c6e8" stroke="#82738d" stroke-width="2"/>
 
-      <!-- Tail -->
-      <path d="M37 44 L22 15 L43 15 L69 44Z"
-      fill="#e9a9c6" stroke="#9b86a7" stroke-width="2"/>
+      <!-- main wing -->
+      <path d="M111 57 L155 7 L188 7 L166 60Z"
+        fill="#e7eaf0" stroke="#82738d" stroke-width="2"/>
+      <path d="M111 68 L155 119 L188 119 L166 66Z"
+        fill="#d6dce6" stroke="#82738d" stroke-width="2"/>
 
-      <path d="M37 60 L23 87 L44 87 L68 60Z"
-      fill="#e9a9c6" stroke="#9b86a7" stroke-width="2"/>
+      <!-- fuselage -->
+      <path d="M8 61 Q18 50 47 49 L259 49
+        Q284 50 293 63 Q285 76 259 77
+        L47 77 Q18 75 8 61Z"
+        fill="#fff" stroke="#82738d" stroke-width="2.5"/>
 
-      <!-- Wings -->
-      <path d="M90 44 L119 9 L146 9 L132 44Z"
-      fill="#d8c9f2" stroke="#9b86a7" stroke-width="2"/>
+      <!-- underside shadow -->
+      <path d="M47 72 L258 72 Q280 72 289 64
+        Q281 77 258 77 L47 77Z"
+        fill="#d8dce7"/>
 
-      <path d="M90 60 L119 94 L146 94 L132 60Z"
-      fill="#d8c9f2" stroke="#9b86a7" stroke-width="2"/>
+      <!-- cockpit -->
+      <path d="M270 53 Q285 55 291 62
+        Q285 67 270 69Z"
+        fill="#9bc7e2" stroke="#70899c" stroke-width="1.5"/>
 
-      <!-- Windows -->
-      <g fill="#9ecbe7">
-        <circle cx="68" cy="51" r="3"/>
-        <circle cx="82" cy="51" r="3"/>
-        <circle cx="96" cy="51" r="3"/>
-        <circle cx="110" cy="51" r="3"/>
-        <circle cx="124" cy="51" r="3"/>
-        <circle cx="138" cy="51" r="3"/>
-        <circle cx="152" cy="51" r="3"/>
-        <circle cx="166" cy="51" r="3"/>
+      <!-- passenger windows -->
+      <g fill="#9bc7e2" stroke="#7c9db1" stroke-width=".7">
+        <rect x="76" y="56" width="8" height="7" rx="2"/>
+        <rect x="91" y="56" width="8" height="7" rx="2"/>
+        <rect x="106" y="56" width="8" height="7" rx="2"/>
+        <rect x="121" y="56" width="8" height="7" rx="2"/>
+        <rect x="136" y="56" width="8" height="7" rx="2"/>
+        <rect x="151" y="56" width="8" height="7" rx="2"/>
+        <rect x="166" y="56" width="8" height="7" rx="2"/>
+        <rect x="181" y="56" width="8" height="7" rx="2"/>
+        <rect x="196" y="56" width="8" height="7" rx="2"/>
+        <rect x="211" y="56" width="8" height="7" rx="2"/>
+        <rect x="226" y="56" width="8" height="7" rx="2"/>
+        <rect x="241" y="56" width="8" height="7" rx="2"/>
       </g>
 
-      <!-- Cockpit -->
-      <path d="M187 44 Q204 45 208 51
-      Q203 57 187 59Z" fill="#a9d8f2"/>
+      <!-- engines -->
+      <path d="M148 77 Q151 83 167 84 L185 84
+        Q192 81 186 76Z"
+        fill="#c7cedb" stroke="#82738d" stroke-width="2"/>
+      <path d="M148 49 Q151 42 167 41 L185 41
+        Q192 44 186 50Z"
+        fill="#c7cedb" stroke="#82738d" stroke-width="2"/>
 
-      <!-- Engines -->
-      <ellipse cx="119" cy="68" rx="12" ry="5"
-      fill="#c8b5dc" stroke="#9b86a7" stroke-width="1.5"/>
+      <!-- engine dark openings -->
+      <ellipse cx="185" cy="80" rx="4" ry="3" fill="#788393"/>
+      <ellipse cx="185" cy="45" rx="4" ry="3" fill="#788393"/>
 
-      <ellipse cx="119" cy="35" rx="12" ry="5"
-      fill="#c8b5dc" stroke="#9b86a7" stroke-width="1.5"/>
+      <!-- fuselage stripe -->
+      <path d="M48 68 L265 68" stroke="#e9a5c5" stroke-width="2"/>
 
     </svg>
+
+    <div class="towline"></div>
+    <div class="flag">AVNI ♡</div>
 
   </div>
 </div>
@@ -514,63 +593,65 @@ footer{
 <main>
 
   <h1>A Little Letter for Avni ♡</h1>
-  <p class="subtitle">
-    A tiny message, delivered with a little effort ✨
-  </p>
+  <p class="subtitle">A tiny message, delivered with a little effort ✨</p>
+
+  <!-- ENVELOPE SCREEN -->
 
   <section class="envelope-stage" id="envelopeStage">
 
     <div class="envelope" id="envelope"
          onclick="openEnvelope()">
-      <div class="heart">💌</div>
+
+      <div class="env-back"></div>
+      <div class="letter-inside"></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal">💌</div>
+
     </div>
 
-    <p class="tap-text">
-      A letter is waiting for you... tap the envelope ♡
-    </p>
+    <p class="tap-text">A letter is waiting for you... tap to open ♡</p>
 
   </section>
 
+  <!-- LETTER SCREEN -->
+
   <section class="letter-stage" id="letterStage">
 
-    <div class="letter">
+    <div class="paper">
 
       <h2>A Little Apology</h2>
 
       <p class="greeting">Dear Avni Ji,</p>
 
-      <div class="message" id="message">
-        There's something I wanted to say...
-      </div>
+      <div class="message" id="message"></div>
 
-      <div class="signature" id="signature"
-           style="display:none">
+      <div class="signature" id="signature">
         Yours sincerely,<br>
         Akif 😭
       </div>
 
-      <div class="choices" id="choices"
-           style="display:none">
+      <div class="choices" id="choices">
 
         <p>So... can we be good? 🥹</p>
 
         <button class="choice-btn"
-                onclick="reply('accepted')">
+          onclick="reply('accepted')">
           It's okay ♡
         </button>
 
         <button class="choice-btn"
-                onclick="reply('later')">
+          onclick="reply('later')">
           Give me a moment
         </button>
 
         <p id="response"></p>
 
       </div>
+
     </div>
 
-    <button class="replay-btn"
-            onclick="location.reload()">
+    <button class="replay-btn" onclick="location.reload()">
       Read again ↻
     </button>
 
@@ -600,45 +681,29 @@ let typingTimer;
 
 function openEnvelope(){
 
-  const envelope =
-    document.getElementById("envelope");
-
-  const envelopeStage =
-    document.getElementById("envelopeStage");
-
-  const letterStage =
-    document.getElementById("letterStage");
+  const envelope=document.getElementById("envelope");
+  const envelopeStage=document.getElementById("envelopeStage");
+  const letterStage=document.getElementById("letterStage");
 
   envelope.classList.add("open");
 
   setTimeout(()=>{
-
     envelopeStage.style.display="none";
     letterStage.style.display="block";
 
+    window.scrollTo({top:0,behavior:"smooth"});
+
     revealMessage();
-
-    window.scrollTo({
-      top:0,
-      behavior:"smooth"
-    });
-
-  },1000);
+  },1800);
 }
 
 function revealMessage(){
 
-  const message =
-    document.getElementById("message");
-
-  const signature =
-    document.getElementById("signature");
-
-  const choices =
-    document.getElementById("choices");
+  const message=document.getElementById("message");
+  const signature=document.getElementById("signature");
+  const choices=document.getElementById("choices");
 
   message.textContent="";
-
   let i=0;
 
   clearInterval(typingTimer);
@@ -649,28 +714,22 @@ function revealMessage(){
     i++;
 
     if(i>=apology.length){
-
       clearInterval(typingTimer);
-
       signature.style.display="block";
       choices.style.display="block";
     }
 
-  },25);
+  },28);
 }
 
 function reply(choice){
 
-  const response =
-    document.getElementById("response");
+  const response=document.getElementById("response");
 
   if(choice==="accepted"){
-    response.textContent=
-      "Thank you, Avni Ji! 🥹♡";
-  }
-  else{
-    response.textContent=
-      "Of course, take your time. ♡";
+    response.textContent="Thank you, Avni Ji! 🥹♡";
+  }else{
+    response.textContent="Of course, take your time. ♡";
   }
 }
 
