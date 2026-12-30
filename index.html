@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,122 +6,495 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8e5f5">
 <title>A Little Letter for Avni ♡</title>
+
 <style>
-:root{--pink:#f5b8d2;--deep:#b875a0;--ink:#665b70}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;min-height:100vh;overflow-x:hidden;font-family:Arial,sans-serif;color:var(--ink);
+:root {
+  --pink:#f5b8d2;
+  --deep:#b875a0;
+  --ink:#665b70;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:Arial,sans-serif;
+  color:var(--ink);
   background:
     radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.9),transparent 28%),
     radial-gradient(ellipse at 88% 24%,rgba(224,218,255,.9),transparent 30%),
     radial-gradient(ellipse at 50% 95%,rgba(207,244,255,.9),transparent 34%),
     linear-gradient(135deg,#ffe6f0,#eee6ff 52%,#ddf6ff);
 }
-.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.cloud{position:absolute;font-size:clamp(42px,7vw,78px);opacity:.78;filter:drop-shadow(0 5px 5px #b8a0c522);animation:cloudDrift 34s linear infinite}
-.cloud.c1{top:10%;left:-130px}.cloud.c2{top:39%;left:-170px;animation-delay:10s;font-size:88px}.cloud.c3{top:75%;left:-130px;animation-delay:19s}
-@keyframes cloudDrift{from{translate:-40px 0}to{translate:calc(100vw + 240px) 0}}
-.sparkle{position:absolute;color:#fff;font-size:20px;text-shadow:0 0 8px #fff;animation:twinkle 2s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:.25;scale:.7}to{opacity:1;scale:1.25}}
-/* Nyan-style cats */
-.nyan{position:fixed;z-index:1;display:flex;align-items:center;pointer-events:none;animation:nyanFly linear infinite}
-.nyan .trail{width:clamp(65px,12vw,115px);height:24px;border-radius:4px;background:linear-gradient(to bottom,#ff7777 0 16.6%,#ffb76c 16.6% 33.2%,#fff080 33.2% 49.8%,#8be8a2 49.8% 66.4%,#80c9ff 66.4% 83%,#c7a0ff 83% 100%);opacity:.82}
-.nyan .kitty{font-size:clamp(28px,5vw,42px);margin-left:-4px;filter:drop-shadow(0 3px 2px #9475a555)}
-.nyan.n1{top:20%;left:-180px;animation-duration:24s}
-.nyan.n2{top:53%;left:-180px;animation-duration:29s;animation-delay:7s;scale:.78}
-.nyan.n3{top:79%;left:-180px;animation-duration:26s;animation-delay:13s;scale:.65}
-@keyframes nyanFly{from{translate:-20px 0}to{translate:calc(100vw + 250px) 0}}
-/* Plane and its towed flag */
-.plane-wrap{position:fixed;z-index:1;top:7%;left:-360px;display:flex;align-items:center;pointer-events:none;animation:planeFly 32s linear infinite}
-.plane{width:clamp(125px,25vw,190px);height:auto;overflow:visible}
-.flag-line{width:27px;border-top:2px dashed #c68eae}
-.flag{padding:8px 15px;background:linear-gradient(135deg,#fff,#ffe6f1);border:2px solid #edb8d1;border-radius:5px 12px 12px 5px;color:#b66e99;font: bold 17px Georgia,serif;white-space:nowrap;box-shadow:0 4px 12px #9e78a333;transform:rotate(2deg)}
-@keyframes planeFly{from{translate:0 0}to{translate:calc(100vw + 470px) 0}}
-main{position:relative;z-index:3;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:36px 14px}
-.container{width:min(100%,560px);text-align:center}
-.intro{font-size:15px;letter-spacing:.2px;color:#916e9e;margin:0 0 24px}
-h1{font:700 clamp(25px,6vw,34px) Georgia,serif;color:#b875a0;margin:0 0 10px}
-.subtitle{font-size:14px;color:#987da4;margin-bottom:25px}
+
+/* Background clouds */
+.sky {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.cloud {
+  position:absolute;
+  font-size:clamp(42px,7vw,78px);
+  opacity:.7;
+  animation:cloudDrift 38s linear infinite;
+}
+
+.cloud.c1 { top:12%; left:-130px; }
+.cloud.c2 { top:43%; left:-170px; animation-delay:12s; }
+.cloud.c3 { top:78%; left:-130px; animation-delay:22s; }
+
+@keyframes cloudDrift {
+  from { transform:translateX(-40px); }
+  to { transform:translateX(calc(100vw + 240px)); }
+}
+
+.sparkle {
+  position:absolute;
+  color:white;
+  font-size:20px;
+  animation:twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity:.25; transform:scale(.7); }
+  to { opacity:1; transform:scale(1.2); }
+}
+
+/* Nyan cats */
+.nyan {
+  position:fixed;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  pointer-events:none;
+  animation:nyanFly linear infinite;
+}
+
+.nyan .trail {
+  width:clamp(65px,12vw,115px);
+  height:20px;
+  border-radius:4px;
+  background:linear-gradient(
+    to bottom,
+    #ff7777 0 16.6%,
+    #ffb76c 16.6% 33.2%,
+    #fff080 33.2% 49.8%,
+    #8be8a2 49.8% 66.4%,
+    #80c9ff 66.4% 83%,
+    #c7a0ff 83% 100%
+  );
+  opacity:.8;
+}
+
+.nyan .kitty {
+  font-size:clamp(28px,5vw,42px);
+  margin-left:-4px;
+}
+
+.nyan.n1 {
+  top:25%;
+  left:-180px;
+  animation-duration:25s;
+}
+
+.nyan.n2 {
+  top:58%;
+  left:-180px;
+  animation-duration:30s;
+  animation-delay:8s;
+}
+
+.nyan.n3 {
+  top:82%;
+  left:-180px;
+  animation-duration:27s;
+  animation-delay:15s;
+}
+
+@keyframes nyanFly {
+  from { transform:translateX(-20px); }
+  to { transform:translateX(calc(100vw + 250px)); }
+}
+
+/* One small airplane with attached flag */
+.plane-wrap {
+  position:fixed;
+  z-index:2;
+  top:3%;
+  left:-260px;
+  display:flex;
+  align-items:center;
+  pointer-events:none;
+  animation:planeFly 42s linear infinite;
+}
+
+.plane {
+  width:clamp(85px,16vw,125px);
+  height:auto;
+  display:block;
+}
+
+.flag {
+  margin-left:8px;
+  padding:6px 11px;
+  background:#fff0f7;
+  border:2px solid #edb8d1;
+  border-radius:7px;
+  color:#b66e99;
+  font:bold 13px Georgia,serif;
+  white-space:nowrap;
+  box-shadow:0 4px 12px #9e78a333;
+  transform:rotate(2deg);
+}
+
+@keyframes planeFly {
+  from { transform:translateX(0); }
+  to { transform:translateX(calc(100vw + 400px)); }
+}
+
+/* Main content */
+main {
+  position:relative;
+  z-index:3;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:75px 14px 36px;
+}
+
+.container {
+  width:min(100%,560px);
+  text-align:center;
+}
+
+.intro {
+  font-size:15px;
+  color:#916e9e;
+  margin:0 0 24px;
+}
+
+h1 {
+  font:700 clamp(25px,6vw,34px) Georgia,serif;
+  color:#b875a0;
+  margin:0 0 10px;
+}
+
+.subtitle {
+  font-size:14px;
+  color:#987da4;
+  margin-bottom:25px;
+}
+
 /* Envelope */
-.envelope-area{position:relative;width:280px;height:195px;margin:0 auto;cursor:pointer;perspective:900px;outline:none}
-.envelope{position:absolute;bottom:0;width:100%;height:150px;background:#f6b9d2;border-radius:8px;box-shadow:0 12px 25px #a77caa35}
-.envelope:before{content:"";position:absolute;inset:0;background:#fbd0e2;clip-path:polygon(0 0,50% 60%,100% 0);z-index:3}
-.envelope:after{content:"";position:absolute;inset:0;background:#efa8c8;clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:4}
-.flap{position:absolute;top:0;left:0;width:100%;height:100px;background:#f4a9ca;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.3s ease;z-index:5}
-.letter-peek{position:absolute;bottom:9px;left:10px;width:260px;height:155px;background:#fffdfd;border-radius:5px;box-shadow:0 3px 12px #92739a25;z-index:2;display:flex;align-items:center;justify-content:center;color:#b17c9d;font:16px Georgia,serif;transition:transform 1.5s ease}
-.envelope-area.open .flap{transform:rotateX(180deg);z-index:1}
-.envelope-area.open .letter-peek{transform:translateY(-105px)}
-.tap-message{margin:20px 0 0;color:#9a76a7;font-size:14px;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{opacity:.48}}
-/* Letter */
-.message-card{display:none;margin:28px auto 0;padding:26px 23px;background:rgba(255,255,255,.91);border:1px solid #f3d5e8;border-radius:18px;box-shadow:0 12px 35px #a98bb52b;text-align:left;animation:appear .8s ease}
-.message-card.show{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.message-card h2{text-align:center;font:700 24px Georgia,serif;color:#b875a0;margin:0 0 20px}
-.letter-text{font-size:15px;line-height:1.85;white-space:pre-wrap;color:#665b70;min-height:190px}
-.signature{margin-top:18px;text-align:right;line-height:1.8;color:#a16f9a;font-family:Georgia,serif}
-.cookie-section{display:none;margin:22px auto 0;padding:20px;background:rgba(255,255,255,.78);border:1px solid #f3d5e8;border-radius:16px;text-align:center}
-.cookie-section.show{display:block;animation:appear .7s ease}
-.cookie-section h3{font:700 19px Georgia,serif;color:#b875a0;margin-bottom:8px}
-.cookie-section p{font-size:14px;line-height:1.6;margin-bottom:15px}
-.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-button{border:0;border-radius:22px;padding:11px 17px;font-size:14px;font-weight:600;cursor:pointer;transition:transform .2s,filter .2s}
-button:hover{transform:translateY(-2px);filter:brightness(1.03)}
-.accept{background:#f6c3dc;color:#865575}
-.later{background:#e8e1ff;color:#75638f}
-.utility{background:#fff;color:#98739d;border:1px solid #efd7e7}
-.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:18px auto 0}
-.controls button{font-size:13px}
-.footer{margin:20px 0 0;font-size:12px;color:#a28baa}
-@media(max-width:420px){.message-card{padding:22px 17px}.letter-text{font-size:14px}.envelope-area{scale:.92;margin-top:-5px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.envelope-area {
+  position:relative;
+  width:280px;
+  height:195px;
+  margin:0 auto;
+  cursor:pointer;
+  perspective:900px;
+  outline:none;
+}
+
+.envelope {
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:150px;
+  background:#f6b9d2;
+  border-radius:8px;
+  box-shadow:0 12px 25px #a77caa35;
+}
+
+.envelope:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#fbd0e2;
+  clip-path:polygon(0 0,50% 60%,100% 0);
+  z-index:3;
+}
+
+.envelope:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#efa8c8;
+  clip-path:polygon(0 100%,50% 48%,100% 100%);
+  z-index:4;
+}
+
+.flap {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100px;
+  background:#f4a9ca;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform 1.3s ease;
+  z-index:5;
+}
+
+.letter-peek {
+  position:absolute;
+  bottom:9px;
+  left:10px;
+  width:260px;
+  height:155px;
+  background:#fffdfd;
+  border-radius:5px;
+  box-shadow:0 3px 12px #92739a25;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#b17c9d;
+  font:16px Georgia,serif;
+  transition:transform 1.5s ease;
+}
+
+.envelope-area.open .flap {
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+.envelope-area.open .letter-peek {
+  transform:translateY(-105px);
+}
+
+.tap-message {
+  margin:20px 0 0;
+  color:#9a76a7;
+  font-size:14px;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity:.48; }
+}
+
+/* Letter card */
+.message-card {
+  display:none;
+  margin:28px auto 0;
+  padding:26px 23px;
+  background:rgba(255,255,255,.93);
+  border:1px solid #f3d5e8;
+  border-radius:18px;
+  box-shadow:0 12px 35px #a98bb52b;
+  text-align:left;
+  animation:appear .8s ease;
+}
+
+.message-card.show { display:block; }
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.message-card h2 {
+  text-align:center;
+  font:700 24px Georgia,serif;
+  color:#b875a0;
+  margin:0 0 20px;
+}
+
+.letter-text {
+  font-size:15px;
+  line-height:1.85;
+  white-space:pre-wrap;
+  color:#665b70;
+  min-height:190px;
+}
+
+.signature {
+  margin-top:18px;
+  text-align:right;
+  line-height:1.8;
+  color:#a16f9a;
+  font-family:Georgia,serif;
+}
+
+/* Cookie question */
+.cookie-section {
+  display:none;
+  margin:22px auto 0;
+  padding:20px;
+  background:rgba(255,255,255,.85);
+  border:1px solid #f3d5e8;
+  border-radius:16px;
+  text-align:center;
+}
+
+.cookie-section.show {
+  display:block;
+  animation:appear .7s ease;
+}
+
+.cookie-section h3 {
+  font:700 19px Georgia,serif;
+  color:#b875a0;
+  margin-bottom:8px;
+}
+
+.cookie-section p {
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+.buttons,.controls {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+button {
+  border:0;
+  border-radius:22px;
+  padding:11px 17px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform .2s;
+}
+
+button:hover { transform:translateY(-2px); }
+
+.accept {
+  background:#f6c3dc;
+  color:#865575;
+}
+
+.later {
+  background:#e8e1ff;
+  color:#75638f;
+}
+
+.utility {
+  background:#fff;
+  color:#98739d;
+  border:1px solid #efd7e7;
+}
+
+.controls {
+  margin:18px auto 0;
+}
+
+.controls button { font-size:13px; }
+
+.footer {
+  margin:20px 0 0;
+  font-size:12px;
+  color:#a28baa;
+}
+
+@media(max-width:420px) {
+  .message-card { padding:22px 17px; }
+  .letter-text { font-size:14px; }
+  .envelope-area { transform:scale(.92); }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <div class="sky" aria-hidden="true">
-  <div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="cloud c3">☁️</div>
+  <div class="cloud c1">☁️</div>
+  <div class="cloud c2">☁️</div>
+  <div class="cloud c3">☁️</div>
+
   <span class="sparkle" style="top:13%;left:18%">✦</span>
-  <span class="sparkle" style="top:29%;left:78%;animation-delay:.7s">✧</span>
-  <span class="sparkle" style="top:65%;left:12%;animation-delay:1.2s">✦</span>
-  <span class="sparkle" style="top:84%;left:83%;animation-delay:.4s">✧</span>
-  <span class="sparkle" style="top:48%;left:92%;animation-delay:1.5s">✦</span>
-  <span class="sparkle" style="top:8%;left:57%;animation-delay:.9s">✧</span>
+  <span class="sparkle" style="top:29%;left:78%">✧</span>
+  <span class="sparkle" style="top:65%;left:12%">✦</span>
+  <span class="sparkle" style="top:84%;left:83%">✧</span>
+  <span class="sparkle" style="top:48%;left:92%">✦</span>
+  <span class="sparkle" style="top:8%;left:57%">✧</span>
 </div>
 
-<div class="nyan n1" aria-hidden="true"><span class="trail"></span><span class="kitty">🐱</span></div>
-<div class="nyan n2" aria-hidden="true"><span class="trail"></span><span class="kitty">🐱</span></div>
-<div class="nyan n3" aria-hidden="true"><span class="trail"></span><span class="kitty">🐱</span></div>
+<!-- Nyan cats -->
+<div class="nyan n1" aria-hidden="true">
+  <span class="trail"></span><span class="kitty">🐱</span>
+</div>
 
+<div class="nyan n2" aria-hidden="true">
+  <span class="trail"></span><span class="kitty">🐱</span>
+</div>
+
+<div class="nyan n3" aria-hidden="true">
+  <span class="trail"></span><span class="kitty">🐱</span>
+</div>
+
+<!-- Airplane and flag -->
 <div class="plane-wrap" aria-hidden="true">
   <svg class="plane" viewBox="0 0 220 105" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 48 Q22 31 58 34 L190 45 Q207 47 207 54 Q207 61 190 63 L58 72 Q23 75 12 59 Q6 53 12 48Z" fill="#fff" stroke="#b5a1c7" stroke-width="2"/>
-    <path d="M91 42 L119 8 Q123 3 130 7 L122 45Z" fill="#d9d2f4" stroke="#aa9bc4" stroke-width="2"/>
-    <path d="M91 65 L120 96 Q125 101 131 96 L123 62Z" fill="#d9d2f4" stroke="#aa9bc4" stroke-width="2"/>
-    <path d="M25 43 L8 25 Q5 21 11 20 L49 39Z" fill="#e7dff8" stroke="#aa9bc4" stroke-width="2"/>
-    <path d="M25 65 L8 83 Q5 87 11 88 L49 69Z" fill="#e7dff8" stroke="#aa9bc4" stroke-width="2"/>
-    <path d="M15 48 Q2 53 15 59" fill="none" stroke="#f2a6c7" stroke-width="3"/>
-    <g fill="#9a8eb4"><circle cx="68" cy="48" r="3"/><circle cx="83" cy="49" r="3"/><circle cx="98" cy="50" r="3"/><circle cx="113" cy="51" r="3"/><circle cx="128" cy="52" r="3"/><circle cx="143" cy="53" r="3"/></g>
-    <path d="M49 69 L52 80 M61 68 L65 79" stroke="#aaa0bd" stroke-width="3" stroke-linecap="round"/>
+    <path d="M12 48 Q22 31 58 34 L190 45 Q207 47 207 54 Q207 61 190 63 L58 72 Q23 75 12 59 Q6 53 12 48Z"
+      fill="#fff" stroke="#b5a1c7" stroke-width="2"/>
+    <path d="M91 42 L119 8 Q123 3 130 7 L122 45Z"
+      fill="#d9d2f4" stroke="#aa9bc4" stroke-width="2"/>
+    <path d="M91 65 L120 96 Q125 101 131 96 L123 62Z"
+      fill="#d9d2f4" stroke="#aa9bc4" stroke-width="2"/>
+    <path d="M25 43 L8 25 Q5 21 11 20 L49 39Z"
+      fill="#e7dff8" stroke="#aa9bc4" stroke-width="2"/>
+    <path d="M25 65 L8 83 Q5 87 11 88 L49 69Z"
+      fill="#e7dff8" stroke="#aa9bc4" stroke-width="2"/>
+    <path d="M15 48 Q2 53 15 59"
+      fill="none" stroke="#f2a6c7" stroke-width="3"/>
+    <g fill="#9a8eb4">
+      <circle cx="68" cy="48" r="3"/>
+      <circle cx="83" cy="49" r="3"/>
+      <circle cx="98" cy="50" r="3"/>
+      <circle cx="113" cy="51" r="3"/>
+      <circle cx="128" cy="52" r="3"/>
+      <circle cx="143" cy="53" r="3"/>
+    </g>
   </svg>
-  <span class="flag-line"></span><div class="flag">AVNI ♡</div>
+
+  <div class="flag">AVNI ♡</div>
 </div>
 
 <main>
 <div class="container">
+
   <h1>A little something for you ♡</h1>
   <p class="intro">A tiny letter travelling through a very cute sky ☁️</p>
 
-  <div class="envelope-area" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+  <div class="envelope-area" id="envelope"
+       role="button" tabindex="0"
+       aria-label="Open the envelope">
+
     <div class="letter-peek">A letter for Avni ♡</div>
     <div class="envelope"></div>
     <div class="flap"></div>
   </div>
-  <p class="tap-message" id="tapMessage">Tap the envelope to open it ✉️</p>
+
+  <p class="tap-message" id="tapMessage">
+    Tap the envelope to open it ✉️
+  </p>
 
   <section class="message-card" id="messageCard">
     <h2>Dear Avni Ji,</h2>
     <div class="letter-text" id="letterText"></div>
+
     <div class="signature" id="signature" hidden>
       Take care,<br>Your friend 😭
     </div>
@@ -129,9 +503,15 @@ button:hover{transform:translateY(-2px);filter:brightness(1.03)}
   <section class="cookie-section" id="cookieSection">
     <h3>One tiny question… 🍪</h3>
     <p>Will you accept this little apology?</p>
+
     <div class="buttons">
-      <button class="accept" id="acceptBtn">Take the cookie 🍪</button>
-      <button class="later" id="laterBtn">Save it for later 🌷</button>
+      <button class="accept" id="acceptBtn">
+        Take the cookie 🍪
+      </button>
+
+      <button class="later" id="laterBtn">
+        Save it for later 🌷
+      </button>
     </div>
   </section>
 
@@ -139,7 +519,11 @@ button:hover{transform:translateY(-2px);filter:brightness(1.03)}
     <button class="utility" id="replayBtn">↻ Read again</button>
     <button class="utility" id="musicBtn">♫ Piano: Off</button>
   </div>
-  <p class="footer">Made with a little kindness, clouds and cats ♡</p>
+
+  <p class="footer">
+    Made with a little kindness, clouds and cats ♡
+  </p>
+
 </div>
 </main>
 
@@ -152,6 +536,7 @@ const apology =
 "No hard feelings, okay?";
 
 const acceptURL = "https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8D%AA+I'll+accept+it!";
+
 const laterURL = "https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8C%B7+Save+it+for+later...";
 
 const envelope = document.getElementById("envelope");
@@ -160,101 +545,157 @@ const messageCard = document.getElementById("messageCard");
 const letterText = document.getElementById("letterText");
 const signature = document.getElementById("signature");
 const cookieSection = document.getElementById("cookieSection");
+
 let opened = false;
 let typingTimer = null;
 let audioContext = null;
 let musicTimer = null;
 let musicOn = false;
 
-function openLetter(){
+function openLetter() {
   if(opened) return;
+
   opened = true;
   envelope.classList.add("open");
   tapMessage.textContent = "Your letter is ready… tap it to read ♡";
+
   setTimeout(() => {
     messageCard.classList.add("show");
     tapMessage.textContent = "A little message, just for you ♡";
     typeLetter();
-    messageCard.scrollIntoView({behavior:"smooth",block:"center"});
-  }, 1500);
+    messageCard.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+  },1500);
 }
 
-function typeLetter(){
+function typeLetter() {
   clearInterval(typingTimer);
   letterText.textContent = "";
   signature.hidden = true;
   cookieSection.classList.remove("show");
+
   let i = 0;
+
   typingTimer = setInterval(() => {
     letterText.textContent += apology.charAt(i);
     i++;
-    if(i >= apology.length){
+
+    if(i >= apology.length) {
       clearInterval(typingTimer);
       signature.hidden = false;
       cookieSection.classList.add("show");
-      cookieSection.scrollIntoView({behavior:"smooth",block:"nearest"});
+
+      cookieSection.scrollIntoView({
+        behavior:"smooth",
+        block:"nearest"
+      });
     }
-  }, 28);
+  },28);
 }
 
-envelope.addEventListener("click", openLetter);
-envelope.addEventListener("keydown", e => {
-  if(e.key === "Enter" || e.key === " "){e.preventDefault();openLetter();}
+envelope.addEventListener("click",openLetter);
+
+envelope.addEventListener("keydown",e => {
+  if(e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    openLetter();
+  }
 });
 
-document.getElementById("acceptBtn").addEventListener("click", () => {
+document.getElementById("acceptBtn").addEventListener("click",() => {
   window.open(acceptURL,"_blank","noopener");
 });
-document.getElementById("laterBtn").addEventListener("click", () => {
+
+document.getElementById("laterBtn").addEventListener("click",() => {
   window.open(laterURL,"_blank","noopener");
 });
 
-document.getElementById("replayBtn").addEventListener("click", () => {
+document.getElementById("replayBtn").addEventListener("click",() => {
   clearInterval(typingTimer);
   opened = false;
+
   envelope.classList.remove("open");
   messageCard.classList.remove("show");
   cookieSection.classList.remove("show");
+
   letterText.textContent = "";
   signature.hidden = true;
+
   tapMessage.textContent = "Tap the envelope to open it ✉️";
-  window.scrollTo({top:0,behavior:"smooth"});
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 });
 
-/* Gentle synthesized piano-like notes; starts only after the visitor taps the button. */
-function playNote(freq,duration){
+/* Gentle piano-like background notes */
+function playNote(freq,duration) {
   if(!audioContext) return;
+
   const oscillator = audioContext.createOscillator();
   const gain = audioContext.createGain();
+
   oscillator.type = "sine";
   oscillator.frequency.value = freq;
+
   gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.045,audioContext.currentTime+0.03);
-  gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+duration);
+  gain.gain.exponentialRampToValueAtTime(
+    0.045,audioContext.currentTime+0.03
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,audioContext.currentTime+duration
+  );
+
   oscillator.connect(gain);
   gain.connect(audioContext.destination);
+
   oscillator.start();
   oscillator.stop(audioContext.currentTime+duration+0.03);
 }
-const notes = [523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46];
+
+const notes = [
+  523.25,659.25,783.99,659.25,
+  587.33,698.46,783.99,698.46
+];
+
 let noteIndex = 0;
-document.getElementById("musicBtn").addEventListener("click", async () => {
+
+document.getElementById("musicBtn").addEventListener("click",async () => {
   const button = document.getElementById("musicBtn");
-  if(!musicOn){
+
+  if(!musicOn) {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if(!AudioCtx){button.textContent="♫ Audio unavailable";return;}
+
+    if(!AudioCtx) {
+      button.textContent = "♫ Audio unavailable";
+      return;
+    }
+
     audioContext = audioContext || new AudioCtx();
-    if(audioContext.state === "suspended") await audioContext.resume();
+
+    if(audioContext.state === "suspended") {
+      await audioContext.resume();
+    }
+
     musicOn = true;
     button.textContent = "♫ Piano: On";
+
     playNote(notes[noteIndex++ % notes.length],0.8);
-    musicTimer = setInterval(() => playNote(notes[noteIndex++ % notes.length],0.8),650);
-  }else{
+
+    musicTimer = setInterval(() => {
+      playNote(notes[noteIndex++ % notes.length],0.8);
+    },650);
+
+  } else {
     musicOn = false;
     clearInterval(musicTimer);
     button.textContent = "♫ Piano: Off";
   }
 });
 </script>
+
 </body>
 </html>
