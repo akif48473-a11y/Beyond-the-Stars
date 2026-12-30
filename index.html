@@ -7,661 +7,680 @@
 <title>A Little Letter for Avni ♡</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+:root{
+  --pink:#ff91b8;
+  --deep-pink:#e66d9c;
+  --purple:#8d79a4;
+  --paper:#fffdf9;
 }
 
-:root {
-  --sky: #c9edff;
-  --pink: #ff8eb5;
-  --dark: #58445d;
+body{
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  color:#715c7d;
+  background:linear-gradient(180deg,#a9dfff 0%,#d7efff 48%,#fff0f6 100%);
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  overflow-x: hidden;
-  font-family: "Trebuchet MS", Arial, sans-serif;
-  color: var(--dark);
-  background: linear-gradient(180deg, #aee2ff, #e8f7ff 65%, #fff0f6);
+button{font:inherit}
+button:focus-visible{outline:3px solid #a66be0;outline-offset:4px}
+
+/* SKY */
+
+#sky{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
 }
 
-button {
-  font: inherit;
+.cloud{
+  position:absolute;
+  width:115px;
+  height:35px;
+  border-radius:40px;
+  background:#ffffffa8;
+  animation:cloudDrift 12s ease-in-out infinite alternate;
 }
 
-#sky {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+.cloud:before,.cloud:after{
+  content:"";
+  position:absolute;
+  bottom:7px;
+  border-radius:50%;
+  background:inherit;
 }
 
-.cloud {
-  position: absolute;
-  width: 100px;
-  height: 32px;
-  border-radius: 40px;
-  background: #ffffffa8;
-  animation: cloudFloat 12s ease-in-out infinite alternate;
+.cloud:before{width:48px;height:48px;left:14px}
+.cloud:after{width:58px;height:58px;right:13px}
+
+@keyframes cloudDrift{
+  from{transform:translateX(-15px)}
+  to{transform:translateX(25px)}
 }
 
-.cloud::before,
-.cloud::after {
-  content: "";
-  position: absolute;
-  bottom: 8px;
-  border-radius: 50%;
-  background: inherit;
+.star{
+  position:absolute;
+  color:white;
+  font-size:20px;
+  animation:twinkle 2s ease-in-out infinite alternate;
 }
 
-.cloud::before {
-  width: 43px;
-  height: 43px;
-  left: 15px;
+@keyframes twinkle{
+  from{opacity:.3;transform:scale(.7) rotate(0)}
+  to{opacity:1;transform:scale(1.2) rotate(25deg)}
 }
 
-.cloud::after {
-  width: 55px;
-  height: 55px;
-  right: 13px;
+.float-heart{
+  position:absolute;
+  color:#ff8db5;
+  opacity:.65;
+  animation:heartFloat 7s linear infinite;
 }
 
-@keyframes cloudFloat {
-  from { transform: translateX(-12px); }
-  to { transform: translateX(22px); }
-}
-
-.star {
-  position: absolute;
-  color: white;
-  font-size: 18px;
-  animation: twinkle 2s ease-in-out infinite alternate;
-}
-
-@keyframes twinkle {
-  from { opacity: .35; transform: scale(.8); }
-  to { opacity: 1; transform: scale(1.2); }
+@keyframes heartFloat{
+  from{transform:translateY(30px) rotate(-15deg);opacity:0}
+  20%{opacity:.7}
+  to{transform:translateY(-110vh) rotate(25deg);opacity:0}
 }
 
 /* NYAN CATS */
 
-.nyan {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  left: -190px;
-  animation: nyanFly linear infinite;
-  image-rendering: pixelated;
+.nyan{
+  position:absolute;
+  left:-220px;
+  display:flex;
+  align-items:center;
+  image-rendering:pixelated;
+  animation:nyanFlight linear infinite;
 }
 
-.nyan.one {
-  top: 16%;
-  animation-duration: 17s;
+.nyan-a{top:17%;animation-duration:18s}
+.nyan-b{top:43%;animation-duration:23s;animation-delay:-9s;transform:scale(.75)}
+.nyan-c{top:70%;animation-duration:27s;animation-delay:-17s;transform:scale(.62)}
+
+@keyframes nyanFlight{
+  from{left:-220px}
+  to{left:110%}
 }
 
-.nyan.two {
-  top: 43%;
-  transform: scale(.72);
-  animation-duration: 22s;
-  animation-delay: -9s;
-}
-
-.nyan.three {
-  top: 68%;
-  transform: scale(.58);
-  animation-duration: 25s;
-  animation-delay: -14s;
-}
-
-@keyframes nyanFly {
-  from { left: -190px; }
-  to { left: 110%; }
-}
-
-.rainbow {
-  width: 105px;
-  height: 44px;
-  background: linear-gradient(
+.rainbow-trail{
+  width:120px;
+  height:48px;
+  border:3px solid white;
+  background:linear-gradient(
     to bottom,
-    #ff4d65 0 16.66%,
-    #ffad42 16.66% 33.33%,
+    #ff536d 0 16.66%,
+    #ffad45 16.66% 33.33%,
     #fff05a 33.33% 50%,
-    #61df72 50% 66.66%,
-    #4ba9ff 66.66% 83.33%,
-    #a66aff 83.33% 100%
+    #69e17a 50% 66.66%,
+    #54b8ff 66.66% 83.33%,
+    #a66bff 83.33% 100%
   );
-  border: 3px solid white;
-  box-shadow: 0 0 0 2px #ffffff88;
-  animation: rainbowMove .25s steps(2) infinite;
+  box-shadow:0 0 9px #ffffffa8;
+  animation:trailBounce .22s steps(2) infinite;
 }
 
-@keyframes rainbowMove {
-  50% { transform: translateY(3px); }
+@keyframes trailBounce{
+  50%{transform:translateY(3px)}
 }
 
-.pixel-cat {
-  position: relative;
-  width: 82px;
-  height: 58px;
-  animation: catBounce .35s steps(2) infinite;
+.pixel-cat{
+  width:92px;
+  height:70px;
+  position:relative;
+  animation:catBounce .3s steps(2) infinite;
 }
 
-@keyframes catBounce {
-  50% { transform: translateY(-5px); }
+@keyframes catBounce{
+  50%{transform:translateY(-5px)}
 }
 
-.cat-body {
-  position: absolute;
-  width: 55px;
-  height: 43px;
-  left: 13px;
-  top: 8px;
-  background: #ff91bb;
-  border: 3px solid #e45e96;
-  box-shadow: inset 0 0 0 3px #ffbad1;
+.pop-tart{
+  position:absolute;
+  left:22px;
+  top:17px;
+  width:64px;
+  height:43px;
+  background:#ff9cbe;
+  border:4px solid #d96d9a;
+  box-shadow:inset 0 0 0 3px #ffc5d9;
 }
 
-.sprinkle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 1px;
-  background: #fff36b;
+.sprinkle{
+  position:absolute;
+  width:5px;
+  height:4px;
+  border-radius:1px;
+  z-index:2;
 }
 
-.s1 { left: 24px; top: 16px; }
-.s2 { left: 42px; top: 22px; background: #65d8ff; }
-.s3 { left: 31px; top: 34px; background: #fff; }
-.s4 { left: 53px; top: 36px; background: #a76bff; }
-.s5 { left: 45px; top: 13px; background: #ffed55; }
+.sp1{left:32px;top:24px;background:#fff36b}
+.sp2{left:53px;top:29px;background:#69e5ff}
+.sp3{left:42px;top:46px;background:#fff}
+.sp4{left:72px;top:48px;background:#b27aff}
+.sp5{left:68px;top:23px;background:#fff36b}
 
-.cat-head {
-  position: absolute;
-  width: 36px;
-  height: 35px;
-  left: 0;
-  top: 0;
-  background: #9b9b9b;
-  border: 3px solid #666;
-  z-index: 2;
+.cat-head{
+  position:absolute;
+  left:0;
+  top:10px;
+  width:39px;
+  height:38px;
+  background:#999;
+  border:4px solid #626262;
+  z-index:3;
 }
 
-.cat-head::before,
-.cat-head::after {
-  content: "";
-  position: absolute;
-  top: -9px;
-  width: 12px;
-  height: 13px;
-  background: #9b9b9b;
-  border: 3px solid #666;
+.cat-head:before,.cat-head:after{
+  content:"";
+  position:absolute;
+  top:-11px;
+  width:12px;
+  height:13px;
+  background:#999;
+  border:4px solid #626262;
+  z-index:-1;
 }
 
-.cat-head::before {
-  left: -2px;
-  transform: rotate(-25deg);
+.cat-head:before{left:-2px;transform:rotate(-22deg)}
+.cat-head:after{right:-2px;transform:rotate(22deg)}
+
+.cat-eyes{
+  position:absolute;
+  width:5px;
+  height:5px;
+  background:#333;
+  top:12px;
+  left:7px;
+  box-shadow:14px 0 #333;
 }
 
-.cat-head::after {
-  right: -2px;
-  transform: rotate(25deg);
+.cat-cheek{
+  position:absolute;
+  width:6px;
+  height:4px;
+  background:#f58da9;
+  top:23px;
+  left:5px;
+  box-shadow:16px 0 #f58da9;
 }
 
-.cat-face {
-  position: absolute;
-  left: 7px;
-  top: 12px;
-  width: 4px;
-  height: 4px;
-  background: #333;
-  box-shadow: 13px 0 #333, 7px 7px #f47d9f;
+.cat-leg{
+  position:absolute;
+  bottom:2px;
+  width:12px;
+  height:12px;
+  background:#888;
+  border:3px solid #626262;
+  animation:runLegs .18s steps(2) infinite;
 }
 
-.leg {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  background: #858585;
-  border: 2px solid #666;
-  bottom: -5px;
-  animation: legs .2s steps(2) infinite;
+.cat-leg.one{left:29px}
+.cat-leg.two{left:69px;animation-delay:.09s}
+
+@keyframes runLegs{
+  50%{transform:translateY(-6px)}
 }
 
-.leg.l1 { left: 18px; }
-.leg.l2 { left: 49px; animation-delay: .1s; }
+/* AIRPLANE */
 
-@keyframes legs {
-  50% { transform: translateY(-5px); }
+.plane-flight{
+  position:absolute;
+  top:8%;
+  left:-460px;
+  display:flex;
+  align-items:center;
+  animation:planeFly 22s linear infinite;
+  z-index:2;
 }
 
-/* AIRPLANE AND BANNER */
-
-.aircraft {
-  position: absolute;
-  top: 10%;
-  left: -430px;
-  display: flex;
-  align-items: center;
-  animation: planeFlight 19s linear infinite;
-  z-index: 2;
+@keyframes planeFly{
+  from{left:-460px}
+  to{left:110%}
 }
 
-@keyframes planeFlight {
-  from { left: -430px; }
-  to { left: 110%; }
+.banner{
+  background:#ff8db5;
+  border:2px solid white;
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  letter-spacing:2px;
+  padding:9px 17px;
+  border-radius:5px 12px 12px 5px;
+  box-shadow:0 4px 8px #a56b9160;
+  animation:bannerWave .5s ease-in-out infinite alternate;
 }
 
-.plane-svg {
-  width: 230px;
-  height: 110px;
-  overflow: visible;
-  filter: drop-shadow(0 5px 4px #6689a566);
+@keyframes bannerWave{
+  to{transform:skewY(3deg) translateY(3px)}
 }
 
-.banner-rope {
-  width: 28px;
-  height: 2px;
-  background: #777;
-  margin-left: -5px;
+.rope{
+  width:30px;
+  height:2px;
+  background:#778b9b;
 }
 
-.banner {
-  background: #ff8eb5;
-  color: white;
-  padding: 9px 18px;
-  border: 2px solid white;
-  border-radius: 4px 12px 12px 4px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  box-shadow: 0 3px 8px #a65e8866;
-  animation: bannerWave .45s ease-in-out infinite alternate;
+.plane{
+  width:235px;
+  height:115px;
+  overflow:visible;
+  filter:drop-shadow(0 5px 4px #6488a566);
 }
 
-@keyframes bannerWave {
-  to { transform: skewY(3deg) translateY(3px); }
+/* MAIN */
+
+main{
+  position:relative;
+  z-index:3;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:55px 15px 100px;
+  text-align:center;
 }
 
-/* MAIN CONTENT */
-
-main {
-  position: relative;
-  z-index: 3;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 35px 16px 100px;
-  text-align: center;
+.heading{
+  font-size:clamp(24px,5vw,37px);
+  color:#e66f9e;
+  text-shadow:0 2px white;
+  margin:0 0 9px;
 }
 
-.heading {
-  font-size: clamp(23px, 5vw, 35px);
-  color: #e46e9d;
-  text-shadow: 0 2px white;
-  margin-bottom: 8px;
+.subtitle{
+  color:#907c9d;
+  font-size:14px;
+  margin:0 0 28px;
 }
 
-.subtitle {
-  color: #8b7897;
-  margin-bottom: 28px;
+/* ENVELOPE SCENE */
+
+.scene{
+  width:min(360px,92vw);
+  height:290px;
+  position:relative;
+  margin:5px auto 10px;
+  perspective:1000px;
 }
 
-/* ENVELOPE */
-
-.scene {
-  width: min(350px, 92vw);
-  height: 250px;
-  position: relative;
-  perspective: 900px;
-  margin: 10px auto 15px;
+.envelope{
+  position:absolute;
+  width:100%;
+  height:190px;
+  bottom:13px;
+  background:#ffb5ce;
+  border-radius:8px;
+  box-shadow:0 14px 28px #aa709044;
+  z-index:3;
+  transition:opacity .7s ease,transform .7s ease;
 }
 
-.envelope {
-  position: absolute;
-  width: 100%;
-  height: 190px;
-  bottom: 0;
-  background: #ffb6ce;
-  border-radius: 8px;
-  box-shadow: 0 13px 25px #b76b9160;
-  z-index: 3;
-  transition: opacity .7s ease, transform .7s ease;
+.envelope-front{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,#ffd0df,#ff9fbe);
+  clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);
+  border-radius:8px;
+  z-index:4;
 }
 
-.envelope::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(140deg, #ffd2e1, #ff9fbe);
-  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
-  border-radius: 8px;
-  z-index: 2;
+.envelope-heart{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  top:57%;
+  transform:translate(-50%,-50%);
+  font-size:36px;
+  color:white;
 }
 
-.envelope::after {
-  content: "♡";
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  top: 55%;
-  transform: translate(-50%, -50%);
-  font-size: 35px;
-  color: white;
+.flap{
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:110px;
+  background:#ff8fb6;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;
+  transition:transform 1s ease;
+  z-index:6;
 }
 
-.flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 105px;
-  background: #ff8fb5;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top center;
-  transition: transform 1s ease;
-  z-index: 5;
+.letter-preview{
+  position:absolute;
+  left:5%;
+  bottom:8px;
+  width:90%;
+  height:225px;
+  background:var(--paper);
+  border:2px solid #f6d8e5;
+  border-radius:6px;
+  box-shadow:0 4px 12px #b58ba044;
+  z-index:2;
+  padding:20px 15px;
+  transition:bottom 1.2s cubic-bezier(.2,.8,.2,1),transform 1.2s ease;
 }
 
-.envelope.open .flap {
-  transform: rotateX(180deg);
-  z-index: 1;
+.preview-decoration{
+  color:#e77da3;
+  font-family:Georgia,serif;
+  font-size:20px;
+  margin-top:22px;
 }
 
-.letter {
-  position: absolute;
-  width: 90%;
-  height: 180px;
-  left: 5%;
-  bottom: 8px;
-  padding: 22px 12px;
-  background: #fffdf9;
-  border: 2px solid #f6d8e4;
-  border-radius: 5px;
-  box-shadow: 0 4px 12px #a77b9140;
-  z-index: 2;
-  transition: bottom 1.1s ease, transform 1.1s ease;
+.preview-line{
+  width:65%;
+  height:2px;
+  background:#f3dce6;
+  margin:13px auto;
 }
 
-.envelope.open .letter {
-  bottom: 135px;
-  transform: translateY(-15px);
+.preview-line.short{width:42%}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+  z-index:1;
 }
 
-.envelope.hidden {
-  opacity: 0;
-  transform: translateY(70px) scale(.9);
-  pointer-events: none;
+.envelope.open .letter-preview{
+  bottom:130px;
+  transform:translateY(-12px);
+  z-index:7;
 }
 
-.tap-prompt {
-  position: absolute;
-  width: 100%;
-  left: 0;
-  top: 40%;
-  color: #e56c9c;
-  font-weight: bold;
-  font-size: 21px;
-  opacity: 0;
-  transition: opacity .5s ease;
-  z-index: 6;
-  pointer-events: none;
+.envelope.open .envelope-front{
+  z-index:4;
 }
 
-.tap-prompt.show {
-  opacity: 1;
-  animation: promptBounce 1.2s ease-in-out infinite;
+.envelope.disappear{
+  opacity:0;
+  transform:translateY(80px) scale(.85);
+  pointer-events:none;
 }
 
-@keyframes promptBounce {
-  50% { transform: translateY(-7px); }
+.tap-button{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  z-index:10;
+  color:transparent;
 }
 
-.envelope-button {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  z-index: 8;
+.tap-text{
+  position:absolute;
+  z-index:9;
+  top:45%;
+  left:0;
+  width:100%;
+  color:#df6d9a;
+  font-weight:bold;
+  font-size:21px;
+  opacity:0;
+  pointer-events:none;
 }
 
-.instruction {
-  color: #927c9b;
-  font-size: 14px;
-  margin-top: 10px;
+.tap-text.show{
+  opacity:1;
+  animation:tapBounce 1.1s ease-in-out infinite;
 }
 
-/* LETTER REVEAL */
-
-.letter-page {
-  display: none;
-  width: min(560px, 94vw);
-  background: #fffdf9;
-  border: 2px solid #f7d4e3;
-  border-radius: 18px;
-  box-shadow: 0 14px 35px #a77b9140;
-  padding: 30px 25px;
-  text-align: left;
-  animation: letterAppear 1s ease both;
+@keyframes tapBounce{
+  50%{transform:translateY(-7px) scale(1.04)}
 }
 
-.letter-page.show {
-  display: block;
+.instruction{
+  font-size:14px;
+  color:#907d9c;
+  margin:5px 0 15px;
 }
 
-@keyframes letterAppear {
-  from {
-    opacity: 0;
-    transform: translateY(45px) scale(.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+/* LETTER */
+
+.letter-page{
+  display:none;
+  width:min(570px,95vw);
+  text-align:left;
+  background:var(--paper);
+  border:2px solid #f7d5e3;
+  border-radius:18px;
+  padding:30px 27px;
+  box-shadow:0 15px 35px #b28ba744;
 }
 
-.letter-page h2 {
-  color: #df719b;
-  text-align: center;
-  margin: 0 0 25px;
+.letter-page.show{
+  display:block;
+  animation:paperAppear 1s cubic-bezier(.2,.8,.2,1) both;
 }
 
-.letter-content {
-  line-height: 1.8;
-  font-size: 15px;
-  white-space: pre-line;
-  min-height: 230px;
+@keyframes paperAppear{
+  from{opacity:0;transform:translateY(45px) scale(.94)}
+  to{opacity:1;transform:translateY(0) scale(1)}
 }
 
-.signature {
-  text-align: right;
-  color: #d76b99;
-  font-weight: bold;
-  opacity: 0;
-  transition: opacity .8s ease;
+.letter-page h2{
+  text-align:center;
+  color:#df719b;
+  font-family:Georgia,serif;
+  font-weight:normal;
+  margin:0 0 24px;
 }
 
-.signature.show {
-  opacity: 1;
+.letter-content{
+  font-size:15px;
+  line-height:1.9;
+  color:#65576c;
+  white-space:pre-wrap;
+  min-height:220px;
+  overflow-wrap:anywhere;
 }
 
-.response-area {
-  text-align: center;
-  margin-top: 22px;
-  display: none;
+.signature{
+  text-align:right;
+  color:#d96c99;
+  line-height:1.8;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .8s ease,transform .8s ease;
 }
 
-.response-area.show {
-  display: block;
-  animation: letterAppear .7s ease both;
+.signature.show{
+  opacity:1;
+  transform:translateY(0);
 }
 
-.response-area p {
-  color: #d76b99;
-  font-weight: bold;
+.response-area{
+  display:none;
+  text-align:center;
+  margin-top:20px;
 }
 
-.response-area button {
-  border: none;
-  border-radius: 25px;
-  padding: 11px 19px;
-  margin: 6px;
-  background: #ff9fbe;
-  color: white;
-  cursor: pointer;
-  box-shadow: 0 4px 10px #d68eaa55;
-  transition: transform .2s ease, background .2s ease;
+.response-area.show{
+  display:block;
+  animation:paperAppear .7s ease both;
 }
 
-.response-area button:hover {
-  transform: translateY(-3px);
-  background: #f17ca6;
+.response-area p{
+  color:#d66f98;
+  font-weight:bold;
 }
 
-.response {
-  min-height: 28px;
-  color: #d76b99;
-  font-weight: bold;
-  text-align: center;
+.response-area button{
+  border:0;
+  border-radius:25px;
+  padding:11px 18px;
+  margin:5px;
+  color:white;
+  background:#f28eb2;
+  box-shadow:0 4px 10px #d68eaa55;
+  cursor:pointer;
+  transition:transform .2s ease,background .2s ease;
+}
+
+.response-area button:hover{
+  transform:translateY(-4px);
+  background:#df709d;
+}
+
+.response{
+  min-height:30px;
+  color:#d66f98;
+  text-align:center;
+  margin-top:10px;
+  font-weight:bold;
 }
 
 /* COOKIE */
 
-.cookie-area {
-  position: fixed;
-  z-index: 8;
-  right: 20px;
-  bottom: 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
+.cookie-area{
+  position:fixed;
+  right:20px;
+  bottom:17px;
+  z-index:12;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
 }
 
-.cookie-label {
-  color: #9c7181;
-  font-size: 12px;
-  font-weight: bold;
+.cookie-label{
+  font-size:12px;
+  font-weight:bold;
+  color:#98768b;
 }
 
-.cookie {
-  position: relative;
-  width: 75px;
-  height: 75px;
-  border-radius: 50%;
-  background: #c98743;
-  border: 5px solid #a8662e;
-  box-shadow: inset -5px -5px 0 #a96632,
-              inset 4px 4px 0 #e8b36d,
-              0 5px 12px #9c754d66;
-  cursor: pointer;
-  transition: transform .2s ease;
+.cookie{
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  position:relative;
+  cursor:pointer;
+  background:radial-gradient(circle at 32% 25%,#eab66f,#c88743 70%);
+  border:5px solid #a96835;
+  box-shadow:inset -5px -5px 0 #a96632,
+             inset 4px 4px 0 #f1c17e,
+             0 5px 13px #9c754d66;
+  transition:transform .22s ease;
+  animation:cookieIdle 3s ease-in-out infinite;
 }
 
-.cookie:active {
-  transform: scale(.88) rotate(-12deg);
+@keyframes cookieIdle{
+  50%{transform:translateY(-4px) rotate(3deg)}
 }
 
-.choc {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #704024;
+.cookie:active{transform:scale(.86) rotate(-12deg)}
+
+.choc{
+  position:absolute;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#704024;
 }
 
-.c1 { left: 15px; top: 14px; }
-.c2 { left: 42px; top: 13px; }
-.c3 { left: 29px; top: 32px; }
-.c4 { left: 50px; top: 44px; }
-.c5 { left: 14px; top: 48px; }
+.c1{left:13px;top:13px}
+.c2{left:43px;top:12px}
+.c3{left:29px;top:32px}
+.c4{left:49px;top:46px}
+.c5{left:12px;top:48px}
+.c6{left:53px;top:29px}
 
-.bite {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #d9efff;
-  box-shadow: 0 0 0 2px #d9efff;
-  display: none;
-  z-index: 3;
+.cookie-hole{
+  position:absolute;
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  background:#fff0f6;
+  display:none;
+  z-index:4;
 }
 
-.cookie.bitten-1 .bite:nth-of-type(6),
-.cookie.bitten-2 .bite:nth-of-type(-n+7),
-.cookie.bitten-3 .bite,
-.cookie.bitten-4 .bite {
-  display: block;
+.h1{right:-2px;top:1px}
+.h2{right:-8px;top:22px}
+.h3{right:-3px;top:42px}
+.h4{right:17px;top:-8px}
+
+.cookie.bite-1 .h1{display:block}
+.cookie.bite-2 .h1,.cookie.bite-2 .h2{display:block}
+.cookie.bite-3 .h1,.cookie.bite-3 .h2,.cookie.bite-3 .h3{display:block}
+.cookie.bite-4 .h1,.cookie.bite-4 .h2,.cookie.bite-4 .h3,.cookie.bite-4 .h4{display:block}
+
+.cookie.biting{
+  animation:cookieBite .48s ease;
 }
 
-.bite.b1 { right: -2px; top: 4px; }
-.bite.b2 { right: -8px; top: 24px; }
-.bite.b3 { right: -1px; top: 43px; }
-.bite.b4 { right: 17px; top: -8px; }
-
-.cookie.bitten-1 { transform: rotate(12deg); }
-.cookie.bitten-2 { transform: rotate(-15deg); }
-.cookie.bitten-3 { transform: rotate(18deg); }
-.cookie.bitten-4 { transform: rotate(-12deg) scale(.9); }
-
-.cookie.bitten-4 {
-  opacity: .3;
+@keyframes cookieBite{
+  0%{transform:scale(1) rotate(0)}
+  25%{transform:scale(1.18,.82) rotate(-10deg)}
+  50%{transform:scale(.9,1.12) rotate(8deg)}
+  75%{transform:scale(1.06,.94) rotate(-4deg)}
+  100%{transform:scale(1) rotate(0)}
 }
 
-.crumb {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #b8783d;
-  pointer-events: none;
-  animation: crumbFly .8s ease-out forwards;
+.cookie-message{
+  font-size:11px;
+  color:#9d788e;
+  text-align:center;
+  min-height:15px;
 }
 
-@keyframes crumbFly {
-  to {
-    transform: translate(var(--x), var(--y)) scale(.2);
-    opacity: 0;
+.crumb{
+  position:fixed;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#bc7b40;
+  z-index:15;
+  pointer-events:none;
+  animation:crumbFly .8s ease-out forwards;
+}
+
+@keyframes crumbFly{
+  to{
+    transform:translate(var(--x),var(--y)) rotate(180deg) scale(.1);
+    opacity:0;
   }
 }
 
-.cookie-bounce {
-  animation: cookieBounce .45s ease;
+.sparkle{
+  position:fixed;
+  z-index:14;
+  pointer-events:none;
+  color:#ff9cbd;
+  animation:sparklePop .8s ease-out forwards;
 }
 
-@keyframes cookieBounce {
-  30% { transform: translateY(-15px) rotate(12deg); }
-  60% { transform: translateY(4px) rotate(-8deg); }
-  100% { transform: translateY(0); }
+@keyframes sparklePop{
+  to{transform:translateY(-35px) scale(1.8);opacity:0}
 }
 
-.cookie-message {
-  font-size: 12px;
-  color: #a17889;
-  text-align: center;
-  min-height: 16px;
+footer{
+  position:relative;
+  z-index:3;
+  text-align:center;
+  color:#a58ca7;
+  font-size:12px;
+  padding:20px 10px;
 }
 
-footer {
-  position: relative;
-  z-index: 3;
-  text-align: center;
-  padding: 20px 10px;
-  color: #a48ca6;
-  font-size: 12px;
-}
-
-@media (max-width: 480px) {
-  main { padding-top: 55px; }
-  .aircraft { top: 7%; }
-  .plane-svg { width: 170px; }
-  .banner { font-size: 11px; padding: 7px 10px; }
-  .letter-page { padding: 24px 18px; }
-  .cookie-area { right: 12px; bottom: 12px; }
+@media(max-width:480px){
+  main{padding-top:75px}
+  .plane{width:170px}
+  .banner{font-size:11px;padding:7px 10px}
+  .letter-page{padding:24px 18px}
+  .cookie-area{right:11px;bottom:10px}
 }
 </style>
 </head>
@@ -669,169 +688,237 @@ footer {
 <body>
 
 <div id="sky">
+
   <div class="cloud" style="top:12%;left:12%"></div>
-  <div class="cloud" style="top:34%;left:75%"></div>
-  <div class="cloud" style="top:75%;left:18%"></div>
-  <div class="cloud" style="top:84%;left:72%"></div>
+  <div class="cloud" style="top:34%;left:76%"></div>
+  <div class="cloud" style="top:73%;left:18%"></div>
+  <div class="cloud" style="top:86%;left:72%"></div>
 
-  <span class="star" style="top:23%;left:45%">✦</span>
-  <span class="star" style="top:55%;left:13%">✧</span>
-  <span class="star" style="top:80%;left:53%">✦</span>
-  <span class="star" style="top:12%;left:85%">✧</span>
+  <span class="star" style="top:22%;left:45%">✦</span>
+  <span class="star" style="top:52%;left:12%">✧</span>
+  <span class="star" style="top:78%;left:55%">✦</span>
+  <span class="star" style="top:15%;left:87%">✧</span>
+  <span class="star" style="top:62%;left:91%">✦</span>
 
-  <!-- Classic pixel-style Nyan Cats -->
-  <div class="nyan one">
-    <div class="rainbow"></div>
+  <!-- Nyan Cat 1 -->
+  <div class="nyan nyan-a">
+    <div class="rainbow-trail"></div>
     <div class="pixel-cat">
-      <div class="cat-body"></div>
-      <span class="sprinkle s1"></span>
-      <span class="sprinkle s2"></span>
-      <span class="sprinkle s3"></span>
-      <span class="sprinkle s4"></span>
-      <span class="sprinkle s5"></span>
-      <div class="cat-head"><div class="cat-face"></div></div>
-      <div class="leg l1"></div>
-      <div class="leg l2"></div>
+      <div class="pop-tart"></div>
+      <span class="sprinkle sp1"></span>
+      <span class="sprinkle sp2"></span>
+      <span class="sprinkle sp3"></span>
+      <span class="sprinkle sp4"></span>
+      <span class="sprinkle sp5"></span>
+      <div class="cat-head">
+        <div class="cat-eyes"></div>
+        <div class="cat-cheek"></div>
+      </div>
+      <div class="cat-leg one"></div>
+      <div class="cat-leg two"></div>
     </div>
   </div>
 
-  <div class="nyan two">
-    <div class="rainbow"></div>
+  <!-- Nyan Cat 2 -->
+  <div class="nyan nyan-b">
+    <div class="rainbow-trail"></div>
     <div class="pixel-cat">
-      <div class="cat-body"></div>
-      <span class="sprinkle s1"></span>
-      <span class="sprinkle s2"></span>
-      <span class="sprinkle s3"></span>
-      <span class="sprinkle s4"></span>
-      <span class="sprinkle s5"></span>
-      <div class="cat-head"><div class="cat-face"></div></div>
-      <div class="leg l1"></div>
-      <div class="leg l2"></div>
+      <div class="pop-tart"></div>
+      <span class="sprinkle sp1"></span>
+      <span class="sprinkle sp2"></span>
+      <span class="sprinkle sp3"></span>
+      <span class="sprinkle sp4"></span>
+      <span class="sprinkle sp5"></span>
+      <div class="cat-head">
+        <div class="cat-eyes"></div>
+        <div class="cat-cheek"></div>
+      </div>
+      <div class="cat-leg one"></div>
+      <div class="cat-leg two"></div>
     </div>
   </div>
 
-  <div class="nyan three">
-    <div class="rainbow"></div>
+  <!-- Nyan Cat 3 -->
+  <div class="nyan nyan-c">
+    <div class="rainbow-trail"></div>
     <div class="pixel-cat">
-      <div class="cat-body"></div>
-      <span class="sprinkle s1"></span>
-      <span class="sprinkle s2"></span>
-      <span class="sprinkle s3"></span>
-      <span class="sprinkle s4"></span>
-      <span class="sprinkle s5"></span>
-      <div class="cat-head"><div class="cat-face"></div></div>
-      <div class="leg l1"></div>
-      <div class="leg l2"></div>
+      <div class="pop-tart"></div>
+      <span class="sprinkle sp1"></span>
+      <span class="sprinkle sp2"></span>
+      <span class="sprinkle sp3"></span>
+      <span class="sprinkle sp4"></span>
+      <span class="sprinkle sp5"></span>
+      <div class="cat-head">
+        <div class="cat-eyes"></div>
+        <div class="cat-cheek"></div>
+      </div>
+      <div class="cat-leg one"></div>
+      <div class="cat-leg two"></div>
     </div>
   </div>
 
-  <!-- One side-view passenger jet with a banner trailing behind -->
-  <div class="aircraft">
-    <svg class="plane-svg" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
-      <!-- Main fuselage -->
-      <path d="M10 55 Q20 42 48 42 L215 48 Q246 50 254 59 Q246 69 215 70 L48 76 Q20 76 10 63 Q3 59 10 55Z"
-            fill="#f9fbff" stroke="#71869d" stroke-width="2"/>
+  <!-- Passenger airplane. Banner trails behind the tail. -->
+  <div class="plane-flight">
+    <div class="banner">AVNI ♡</div>
+    <div class="rope"></div>
 
-      <!-- Windows -->
-      <g fill="#76bce9" stroke="#547e9d" stroke-width="1">
-        <rect x="75" y="49" width="9" height="7" rx="2"/>
-        <rect x="92" y="49" width="9" height="7" rx="2"/>
-        <rect x="109" y="49" width="9" height="7" rx="2"/>
-        <rect x="126" y="49" width="9" height="7" rx="2"/>
-        <rect x="143" y="49" width="9" height="7" rx="2"/>
-        <rect x="160" y="49" width="9" height="7" rx="2"/>
-        <rect x="177" y="49" width="9" height="7" rx="2"/>
-      </g>
-
-      <!-- Cockpit -->
-      <path d="M224 51 L244 55 L238 62 L222 61Z" fill="#6ba8d4"/>
+    <svg class="plane" viewBox="0 0 270 125" xmlns="http://www.w3.org/2000/svg">
 
       <!-- Tail fin -->
-      <path d="M43 48 L26 14 L48 17 L69 48Z"
-            fill="#ff91b6" stroke="#71869d" stroke-width="2"/>
+      <path d="M45 51 L27 14 L51 17 L75 52Z"
+            fill="#ff91b8" stroke="#73899c" stroke-width="2"/>
 
-      <!-- Single visible pair of swept wings -->
-      <path d="M110 57 L145 10 L165 12 L153 58 L165 70 L145 111 L125 109 L135 70Z"
-            fill="#dce7f1" stroke="#71869d" stroke-width="2"/>
+      <!-- Fuselage -->
+      <path d="M12 57 Q19 43 47 43 L224 49 Q252 51 263 62
+               Q252 72 224 73 L47 78 Q19 78 12 65
+               Q7 61 12 57Z"
+            fill="#f9fbff" stroke="#71869d" stroke-width="2"/>
+
+      <!-- Cockpit windows -->
+      <path d="M232 52 L252 57 L248 64 L230 63Z" fill="#70b5df"/>
+
+      <!-- Passenger windows -->
+      <g fill="#78bce8" stroke="#527f9e" stroke-width="1">
+        <rect x="75" y="50" width="9" height="7" rx="2"/>
+        <rect x="92" y="50" width="9" height="7" rx="2"/>
+        <rect x="109" y="50" width="9" height="7" rx="2"/>
+        <rect x="126" y="50" width="9" height="7" rx="2"/>
+        <rect x="143" y="50" width="9" height="7" rx="2"/>
+        <rect x="160" y="50" width="9" height="7" rx="2"/>
+        <rect x="177" y="50" width="9" height="7" rx="2"/>
+        <rect x="194" y="50" width="9" height="7" rx="2"/>
+      </g>
+
+      <!-- One visible swept wing below the fuselage -->
+      <path d="M116 69 L153 108 L176 111 L158 69Z"
+            fill="#dce6f0" stroke="#71869d" stroke-width="2"/>
 
       <!-- Engine -->
-      <path d="M153 68 Q165 68 172 77 L190 80 Q193 91 183 93 L157 87Z"
-            fill="#9caec0" stroke="#71869d" stroke-width="2"/>
-      <ellipse cx="183" cy="86" rx="6" ry="7" fill="#536b82"/>
+      <path d="M150 77 Q164 76 175 84 L188 91
+               Q190 100 180 102 L155 94Z"
+            fill="#9cabbc" stroke="#71869d" stroke-width="2"/>
+      <ellipse cx="181" cy="96" rx="5" ry="6" fill="#536d82"/>
 
-      <!-- Lower fuselage stripe -->
-      <path d="M45 67 L216 65" stroke="#ff91b6" stroke-width="4"/>
+      <!-- Pink airline stripe -->
+      <path d="M50 68 L225 67" stroke="#ff91b8" stroke-width="4"/>
+
     </svg>
-    <div class="banner-rope"></div>
-    <div class="banner">AVNI ♡</div>
   </div>
+
 </div>
 
 <main>
-  <h1 class="heading">A Little Something for You ♡</h1>
-  <p class="subtitle">A tiny letter, delivered with a little bit of magic ☁️</p>
 
+  <h1 class="heading">A Little Something for You ♡</h1>
+  <p class="subtitle">A tiny letter, delivered through the clouds ☁️</p>
+
+  <!-- Envelope stage -->
   <div class="scene" id="scene">
-    <div class="envelope" id="envelope">
-      <div class="letter">
-        <div style="color:#e47b9f;font-size:17px">A little note ♡</div>
-      </div>
-      <div class="flap"></div>
-      <div class="tap-prompt" id="tapPrompt">Tap, cutie 🥹</div>
-      <button class="envelope-button" id="openEnvelope" aria-label="Open the envelope"></button>
+
+    <div class="letter-preview" id="letterPreview">
+      <div class="preview-decoration">A little note for you ♡</div>
+      <div class="preview-line"></div>
+      <div class="preview-line"></div>
+      <div class="preview-line short"></div>
+      <div class="preview-decoration" style="font-size:17px">With kindness, Akif</div>
     </div>
+
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="envelope-front"></div>
+      <div class="envelope-heart">♡</div>
+    </div>
+
+    <div class="tap-text" id="tapText">Tap, cutie 🥹</div>
+
+    <button class="tap-button" id="envelopeButton"
+      aria-label="Open the envelope and then reveal the letter">
+    </button>
+
   </div>
 
-  <p class="instruction" id="instruction">A little envelope is waiting for you. 💌</p>
+  <p class="instruction" id="instruction">
+    Something special is waiting inside. 💌
+  </p>
 
+  <!-- Actual letter stage -->
   <section class="letter-page" id="letterPage">
+
     <h2>💌 A Letter for You</h2>
+
     <div class="letter-content" id="letterContent"></div>
-    <p class="signature" id="signature">Yours sincerely,<br>Akif 😭</p>
+
+    <p class="signature" id="signature">
+      Yours sincerely,<br>
+      Akif 😭
+    </p>
 
     <div class="response-area" id="responseArea">
       <p>And that's all I wanted to say. ♡</p>
+
       <button onclick="chooseResponse('Thank you, Avni Ji! 🥹♡')">
         It's okay ♡
       </button>
+
       <button onclick="chooseResponse('Of course, take your time. ♡')">
         Give me a moment
       </button>
+
       <div class="response" id="response"></div>
     </div>
+
   </section>
+
 </main>
 
 <!-- Interactive cookie -->
 <div class="cookie-area">
-  <div class="cookie-label">A cookie for you 🍪</div>
-  <div class="cookie" id="cookie" role="button" tabindex="0" aria-label="Take a bite of the cookie">
+
+  <div class="cookie-label">A little cookie for you 🍪</div>
+
+  <div class="cookie" id="cookie" role="button"
+       tabindex="0" aria-label="Take a bite of the cookie">
+
     <span class="choc c1"></span>
     <span class="choc c2"></span>
     <span class="choc c3"></span>
     <span class="choc c4"></span>
     <span class="choc c5"></span>
-    <span class="bite b1"></span>
-    <span class="bite b2"></span>
-    <span class="bite b3"></span>
-    <span class="bite b4"></span>
+    <span class="choc c6"></span>
+
+    <span class="cookie-hole h1"></span>
+    <span class="cookie-hole h2"></span>
+    <span class="cookie-hole h3"></span>
+    <span class="cookie-hole h4"></span>
+
   </div>
-  <div class="cookie-message" id="cookieMessage">Tap for a bite! ♡</div>
+
+  <div class="cookie-message" id="cookieMessage">
+    Tap to take a bite! ♡
+  </div>
+
 </div>
 
-<footer>Made with a little effort and lots of kindness ♡</footer>
+<footer>
+  Made with a little effort and lots of kindness ♡
+</footer>
 
 <script>
+
+/* ENVELOPE AND LETTER */
+
 const envelope = document.getElementById("envelope");
-const openButton = document.getElementById("openEnvelope");
-const tapPrompt = document.getElementById("tapPrompt");
+const envelopeButton = document.getElementById("envelopeButton");
+const tapText = document.getElementById("tapText");
 const instruction = document.getElementById("instruction");
+const scene = document.getElementById("scene");
 const letterPage = document.getElementById("letterPage");
 
 let envelopeOpened = false;
 let letterOpened = false;
 
-const message = `Dear Avni Ji,
+const message =
+`Dear Avni Ji,
 
 I just wanted to say I'm genuinely sorry if I've ever said or done anything that upset you. 😭
 
@@ -845,116 +932,226 @@ So please accept this little apology from me, Avni Ji. 🥹
 
 No hard feelings, okay?`;
 
-openButton.addEventListener("click", () => {
+envelopeButton.addEventListener("click", () => {
+
   if (!envelopeOpened) {
+
     envelopeOpened = true;
     envelope.classList.add("open");
-    openButton.style.pointerEvents = "none";
-    instruction.textContent = "Your letter is opening... ♡";
+
+    instruction.textContent = "Opening your little letter... ♡";
 
     setTimeout(() => {
-      tapPrompt.classList.add("show");
+      tapText.classList.add("show");
       instruction.textContent = "Go on, tap the letter! 💌";
-      openButton.style.pointerEvents = "auto";
-    }, 1250);
+    }, 1450);
 
     return;
   }
 
   if (!letterOpened) {
+
     letterOpened = true;
-    tapPrompt.classList.remove("show");
-    envelope.classList.add("hidden");
-    instruction.style.display = "none";
+
+    tapText.classList.remove("show");
+    envelopeButton.disabled = true;
+
+    envelope.classList.add("disappear");
+
+    instruction.style.opacity = "0";
 
     setTimeout(() => {
-      document.getElementById("scene").style.display = "none";
+      scene.style.display = "none";
+      instruction.style.display = "none";
+
       letterPage.classList.add("show");
+
       startTyping();
-    }, 650);
+    }, 750);
+
   }
+
 });
 
+
+/* LETTER TYPING ANIMATION */
+
 function startTyping() {
+
   const target = document.getElementById("letterContent");
   const signature = document.getElementById("signature");
   const responseArea = document.getElementById("responseArea");
 
   let index = 0;
+
   target.textContent = "";
 
-  const type = () => {
-    if (index < message.length) {
-      target.textContent += message.charAt(index);
-      index++;
-      setTimeout(type, message.charAt(index - 1) === "\n" ? 260 : 28);
-    } else {
-      signature.classList.add("show");
-      setTimeout(() => responseArea.classList.add("show"), 700);
-    }
-  };
+  function typeNext() {
 
-  type();
+    if (index < message.length) {
+
+      const character = message.charAt(index);
+      target.textContent += character;
+      index++;
+
+      const delay = character === "\n" ? 220 : 27;
+
+      setTimeout(typeNext, delay);
+
+    } else {
+
+      signature.classList.add("show");
+
+      setTimeout(() => {
+        responseArea.classList.add("show");
+      }, 750);
+
+    }
+
+  }
+
+  typeNext();
+
 }
+
+
+/* RESPONSE BUTTONS */
 
 function chooseResponse(text) {
+
   document.getElementById("response").textContent = text;
+
 }
 
-/* Cookie bite animation */
+
+/* COOKIE BITE ANIMATION */
+
 const cookie = document.getElementById("cookie");
 const cookieMessage = document.getElementById("cookieMessage");
-let bites = 0;
+
+let biteCount = 0;
+
+const cookieMessages = [
+  "Yummy! 🍪",
+  "Another little bite! 🥹",
+  "It's getting smaller! ♡",
+  "Cookie finished! 🍪"
+];
 
 function takeBite() {
-  if (bites >= 4) {
-    cookieMessage.textContent = "Cookie finished! 🍪";
+
+  if (biteCount >= 4) {
+    cookieMessage.textContent = "No more cookie left! 🥹";
     return;
   }
 
-  bites++;
+  biteCount++;
+
   cookie.classList.remove(
-    "bitten-1", "bitten-2", "bitten-3", "bitten-4",
-    "cookie-bounce"
+    "bite-1","bite-2","bite-3","bite-4","biting"
   );
 
   void cookie.offsetWidth;
 
-  cookie.classList.add("bitten-" + bites, "cookie-bounce");
-  cookieMessage.textContent = [
-    "Yummy! 🍪",
-    "Another bite! 🥹",
-    "Getting smaller! ♡",
-    "All gone! 🍪"
-  ][bites - 1];
+  cookie.classList.add("bite-" + biteCount,"biting");
 
-  makeCrumbs();
+  cookieMessage.textContent = cookieMessages[biteCount - 1];
+
+  createCrumbs();
+  createSparkles();
+
 }
 
-function makeCrumbs() {
-  const area = document.querySelector(".cookie-area");
+
+function createCrumbs() {
+
   const rect = cookie.getBoundingClientRect();
 
-  for (let i = 0; i < 8; i++) {
-    const crumb = document.createElement("span");
-    crumb.className = "crumb";
-    crumb.style.left = (rect.left - area.getBoundingClientRect().left + 30) + "px";
-    crumb.style.top = (rect.top - area.getBoundingClientRect().top + 30) + "px";
-    crumb.style.setProperty("--x", (Math.random() * 90 - 45) + "px");
-    crumb.style.setProperty("--y", (Math.random() * -65 - 10) + "px");
+  for (let i = 0; i < 9; i++) {
 
-    area.appendChild(crumb);
-    setTimeout(() => crumb.remove(), 850);
+    const crumb = document.createElement("span");
+
+    crumb.className = "crumb";
+
+    crumb.style.left = (rect.left + 30) + "px";
+    crumb.style.top = (rect.top + 30) + "px";
+
+    crumb.style.setProperty(
+      "--x",
+      (Math.random() * 100 - 50) + "px"
+    );
+
+    crumb.style.setProperty(
+      "--y",
+      (Math.random() * -80 - 10) + "px"
+    );
+
+    document.body.appendChild(crumb);
+
+    setTimeout(() => crumb.remove(), 900);
+
   }
+
 }
 
+
+function createSparkles() {
+
+  const rect = cookie.getBoundingClientRect();
+
+  for (let i = 0; i < 4; i++) {
+
+    const sparkle = document.createElement("span");
+
+    sparkle.className = "sparkle";
+    sparkle.textContent = "✦";
+
+    sparkle.style.left = (rect.left + Math.random() * 75) + "px";
+    sparkle.style.top = (rect.top + Math.random() * 75) + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 850);
+
+  }
+
+}
+
+
 cookie.addEventListener("click", takeBite);
+
 cookie.addEventListener("keydown", (event) => {
+
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
     takeBite();
   }
+
 });
+
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+  const heart = document.createElement("span");
+
+  heart.className = "float-heart";
+  heart.textContent = Math.random() > .5 ? "♡" : "♥";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.bottom = "-25px";
+  heart.style.fontSize = (12 + Math.random() * 14) + "px";
+  heart.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+  document.getElementById("sky").appendChild(heart);
+
+  setTimeout(() => heart.remove(), 12000);
+
+}
+
+setInterval(createHeart, 1600);
+
 </script>
 
 </body>
