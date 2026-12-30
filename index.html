@@ -4,697 +4,433 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8e5f5">
 <title>A Little Letter for Avni ♡</title>
 
 <style>
-:root {
-  --pink:#f5b8d2;
-  --deep:#b875a0;
-  --ink:#665b70;
+* {
+  box-sizing: border-box;
 }
-
-* { box-sizing:border-box; }
 
 body {
-  margin:0;
-  min-height:100vh;
-  overflow-x:hidden;
-  font-family:Arial,sans-serif;
-  color:var(--ink);
-  background:
-    radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.9),transparent 28%),
-    radial-gradient(ellipse at 88% 24%,rgba(224,218,255,.9),transparent 30%),
-    radial-gradient(ellipse at 50% 95%,rgba(207,244,255,.9),transparent 34%),
-    linear-gradient(135deg,#ffe6f0,#eee6ff 52%,#ddf6ff);
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: linear-gradient(135deg, #ffe1ed, #e6e4ff, #dff7ff);
+  color: #594c68;
+  text-align: center;
 }
 
-/* Background clouds */
-.sky {
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
-  z-index:0;
+.background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
 }
 
-.cloud {
-  position:absolute;
-  font-size:clamp(42px,7vw,78px);
-  opacity:.7;
-  animation:cloudDrift 38s linear infinite;
-}
-
-.cloud.c1 { top:12%; left:-130px; }
-.cloud.c2 { top:43%; left:-170px; animation-delay:12s; }
-.cloud.c3 { top:78%; left:-130px; animation-delay:22s; }
-
-@keyframes cloudDrift {
-  from { transform:translateX(-40px); }
-  to { transform:translateX(calc(100vw + 240px)); }
-}
-
-.sparkle {
-  position:absolute;
-  color:white;
-  font-size:20px;
-  animation:twinkle 2s ease-in-out infinite alternate;
+.star {
+  position: absolute;
+  color: white;
+  font-size: 22px;
+  animation: twinkle 2s infinite alternate;
 }
 
 @keyframes twinkle {
-  from { opacity:.25; transform:scale(.7); }
-  to { opacity:1; transform:scale(1.2); }
+  from { opacity: .3; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.2); }
 }
 
-/* Nyan cats */
-.nyan {
-  position:fixed;
-  z-index:1;
-  display:flex;
-  align-items:center;
-  pointer-events:none;
-  animation:nyanFly linear infinite;
+/* AIRPLANE */
+
+.flight-path {
+  position: relative;
+  width: 100%;
+  height: 145px;
+  overflow: hidden;
+  z-index: 2;
 }
 
-.nyan .trail {
-  width:clamp(65px,12vw,115px);
-  height:20px;
-  border-radius:4px;
-  background:linear-gradient(
-    to bottom,
-    #ff7777 0 16.6%,
-    #ffb76c 16.6% 33.2%,
-    #fff080 33.2% 49.8%,
-    #8be8a2 49.8% 66.4%,
-    #80c9ff 66.4% 83%,
-    #c7a0ff 83% 100%
-  );
-  opacity:.8;
+.airplane {
+  position: absolute;
+  top: 35px;
+  left: -190px;
+  width: 170px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  animation: fly 13s linear infinite;
 }
 
-.nyan .kitty {
-  font-size:clamp(28px,5vw,42px);
-  margin-left:-4px;
-}
-
-.nyan.n1 {
-  top:25%;
-  left:-180px;
-  animation-duration:25s;
-}
-
-.nyan.n2 {
-  top:58%;
-  left:-180px;
-  animation-duration:30s;
-  animation-delay:8s;
-}
-
-.nyan.n3 {
-  top:82%;
-  left:-180px;
-  animation-duration:27s;
-  animation-delay:15s;
-}
-
-@keyframes nyanFly {
-  from { transform:translateX(-20px); }
-  to { transform:translateX(calc(100vw + 250px)); }
-}
-
-/* One small airplane with attached flag */
-.plane-wrap {
-  position:fixed;
-  z-index:2;
-  top:3%;
-  left:-260px;
-  display:flex;
-  align-items:center;
-  pointer-events:none;
-  animation:planeFly 42s linear infinite;
+@keyframes fly {
+  0% { left: -190px; }
+  100% { left: calc(100% + 190px); }
 }
 
 .plane {
-  width:clamp(85px,16vw,125px);
-  height:auto;
-  display:block;
+  width: 100px;
+  height: 65px;
+  flex-shrink: 0;
 }
 
 .flag {
-  margin-left:8px;
-  padding:6px 11px;
-  background:#fff0f7;
-  border:2px solid #edb8d1;
-  border-radius:7px;
-  color:#b66e99;
-  font:bold 13px Georgia,serif;
-  white-space:nowrap;
-  box-shadow:0 4px 12px #9e78a333;
-  transform:rotate(2deg);
+  width: 75px;
+  height: 35px;
+  background: #fff;
+  border: 2px solid #f2a9c8;
+  border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  font-weight: bold;
+  color: #d66b9c;
+  transform: rotate(-5deg);
+  box-shadow: 0 3px 8px #0001;
+  margin-left: -4px;
 }
 
-@keyframes planeFly {
-  from { transform:translateX(0); }
-  to { transform:translateX(calc(100vw + 400px)); }
+/* NYAN CATS */
+
+.cat-area {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-/* Main content */
+.nyan {
+  position: absolute;
+  font-size: 35px;
+  animation: catFloat 5s ease-in-out infinite alternate;
+}
+
+.nyan.one { top: 35%; left: 5%; }
+.nyan.two { top: 68%; right: 6%; animation-delay: 1s; }
+.nyan.three { top: 82%; left: 17%; animation-delay: 2s; }
+
+@keyframes catFloat {
+  from { transform: translateY(0) rotate(-5deg); }
+  to { transform: translateY(-18px) rotate(5deg); }
+}
+
+/* MAIN CONTENT */
+
 main {
-  position:relative;
-  z-index:3;
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:75px 14px 36px;
-}
-
-.container {
-  width:min(100%,560px);
-  text-align:center;
-}
-
-.intro {
-  font-size:15px;
-  color:#916e9e;
-  margin:0 0 24px;
+  position: relative;
+  z-index: 3;
+  width: min(92%, 520px);
+  margin: 0 auto;
+  padding: 5px 0 50px;
 }
 
 h1 {
-  font:700 clamp(25px,6vw,34px) Georgia,serif;
-  color:#b875a0;
-  margin:0 0 10px;
+  font-size: clamp(25px, 6vw, 35px);
+  color: #bd719d;
+  margin: 0 0 8px;
 }
 
 .subtitle {
-  font-size:14px;
-  color:#987da4;
-  margin-bottom:25px;
+  font-size: 14px;
+  color: #81718e;
+  margin-bottom: 28px;
 }
 
-/* Envelope */
-.envelope-area {
-  position:relative;
-  width:280px;
-  height:195px;
-  margin:0 auto;
-  cursor:pointer;
-  perspective:900px;
-  outline:none;
+/* ENVELOPE */
+
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 25px 0;
 }
 
 .envelope {
-  position:absolute;
-  bottom:0;
-  width:100%;
-  height:150px;
-  background:#f6b9d2;
-  border-radius:8px;
-  box-shadow:0 12px 25px #a77caa35;
+  position: relative;
+  width: 270px;
+  height: 175px;
+  background: #f7b8d0;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px #9f779b35;
+  cursor: pointer;
+  transition: transform .3s;
 }
 
-.envelope:before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:#fbd0e2;
-  clip-path:polygon(0 0,50% 60%,100% 0);
-  z-index:3;
+.envelope:hover {
+  transform: translateY(-5px);
 }
 
-.envelope:after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:#efa8c8;
-  clip-path:polygon(0 100%,50% 48%,100% 100%);
-  z-index:4;
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffd4e3;
+  clip-path: polygon(0 0, 50% 58%, 100% 0);
+  z-index: 3;
+  transform-origin: top;
+  transition: transform .8s ease;
 }
 
-.flap {
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:100px;
-  background:#f4a9ca;
-  clip-path:polygon(0 0,100% 0,50% 100%);
-  transform-origin:top;
-  transition:transform 1.3s ease;
-  z-index:5;
+.envelope.open::before {
+  transform: rotateX(180deg);
 }
 
-.letter-peek {
-  position:absolute;
-  bottom:9px;
-  left:10px;
-  width:260px;
-  height:155px;
-  background:#fffdfd;
-  border-radius:5px;
-  box-shadow:0 3px 12px #92739a25;
-  z-index:2;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#b17c9d;
-  font:16px Georgia,serif;
-  transition:transform 1.5s ease;
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f4a9c5;
+  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+  z-index: 4;
+  border-radius: 0 0 8px 8px;
 }
 
-.envelope-area.open .flap {
-  transform:rotateX(180deg);
-  z-index:1;
+.heart {
+  position: absolute;
+  z-index: 5;
+  top: 68px;
+  left: 0;
+  right: 0;
+  font-size: 32px;
 }
 
-.envelope-area.open .letter-peek {
-  transform:translateY(-105px);
+.tap-text {
+  font-size: 14px;
+  color: #9a6685;
 }
 
-.tap-message {
-  margin:20px 0 0;
-  color:#9a76a7;
-  font-size:14px;
-  animation:pulse 1.5s infinite;
-}
+/* LETTER: SEPARATE STAGE */
 
-@keyframes pulse {
-  50% { opacity:.48; }
+.letter-stage {
+  display: none;
+  padding: 10px 0 30px;
+  animation: appear .8s ease;
 }
-
-/* Letter card */
-.message-card {
-  display:none;
-  margin:28px auto 0;
-  padding:26px 23px;
-  background:rgba(255,255,255,.93);
-  border:1px solid #f3d5e8;
-  border-radius:18px;
-  box-shadow:0 12px 35px #a98bb52b;
-  text-align:left;
-  animation:appear .8s ease;
-}
-
-.message-card.show { display:block; }
 
 @keyframes appear {
-  from { opacity:0; transform:translateY(18px); }
-  to { opacity:1; transform:translateY(0); }
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.message-card h2 {
-  text-align:center;
-  font:700 24px Georgia,serif;
-  color:#b875a0;
-  margin:0 0 20px;
+.letter {
+  background: #fffdf9;
+  border: 1px solid #f3d9e5;
+  border-radius: 12px;
+  padding: 28px 25px;
+  text-align: left;
+  box-shadow: 0 12px 35px #9f779b25;
+  line-height: 1.8;
+  min-height: 260px;
 }
 
-.letter-text {
-  font-size:15px;
-  line-height:1.85;
-  white-space:pre-wrap;
-  color:#665b70;
-  min-height:190px;
+.letter h2 {
+  text-align: center;
+  color: #bd719d;
+  font-size: 23px;
+  margin-top: 0;
+}
+
+.greeting {
+  font-weight: bold;
+  color: #a66b91;
+}
+
+.message {
+  white-space: pre-line;
+  font-size: 15px;
 }
 
 .signature {
-  margin-top:18px;
-  text-align:right;
-  line-height:1.8;
-  color:#a16f9a;
-  font-family:Georgia,serif;
+  text-align: right;
+  margin-top: 25px;
+  color: #b46e99;
+  font-weight: bold;
 }
 
-/* Cookie question */
-.cookie-section {
-  display:none;
-  margin:22px auto 0;
-  padding:20px;
-  background:rgba(255,255,255,.85);
-  border:1px solid #f3d5e8;
-  border-radius:16px;
-  text-align:center;
+.reveal-btn, .choice-btn, .replay-btn {
+  border: none;
+  background: #e9a9c6;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 15px;
+  box-shadow: 0 4px 10px #0001;
+  transition: .2s;
 }
 
-.cookie-section.show {
-  display:block;
-  animation:appear .7s ease;
+.reveal-btn:hover, .choice-btn:hover, .replay-btn:hover {
+  background: #d98bb1;
+  transform: translateY(-2px);
 }
 
-.cookie-section h3 {
-  font:700 19px Georgia,serif;
-  color:#b875a0;
-  margin-bottom:8px;
+.choices {
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px dashed #e8c7d8;
 }
 
-.cookie-section p {
-  font-size:14px;
-  line-height:1.6;
-  margin-bottom:15px;
+#response {
+  text-align: center;
+  color: #b46e99;
+  font-weight: bold;
+  min-height: 24px;
 }
 
-.buttons,.controls {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:10px;
-}
-
-button {
-  border:0;
-  border-radius:22px;
-  padding:11px 17px;
-  font-size:14px;
-  font-weight:600;
-  cursor:pointer;
-  transition:transform .2s;
-}
-
-button:hover { transform:translateY(-2px); }
-
-.accept {
-  background:#f6c3dc;
-  color:#865575;
-}
-
-.later {
-  background:#e8e1ff;
-  color:#75638f;
-}
-
-.utility {
-  background:#fff;
-  color:#98739d;
-  border:1px solid #efd7e7;
-}
-
-.controls {
-  margin:18px auto 0;
-}
-
-.controls button { font-size:13px; }
-
-.footer {
-  margin:20px 0 0;
-  font-size:12px;
-  color:#a28baa;
-}
-
-@media(max-width:420px) {
-  .message-card { padding:22px 17px; }
-  .letter-text { font-size:14px; }
-  .envelope-area { transform:scale(.92); }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*:before,*:after {
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
-  }
+footer {
+  position: relative;
+  z-index: 3;
+  padding: 10px 0 25px;
+  font-size: 12px;
+  color: #987f9e;
 }
 </style>
 </head>
 
 <body>
 
-<div class="sky" aria-hidden="true">
-  <div class="cloud c1">☁️</div>
-  <div class="cloud c2">☁️</div>
-  <div class="cloud c3">☁️</div>
-
-  <span class="sparkle" style="top:13%;left:18%">✦</span>
-  <span class="sparkle" style="top:29%;left:78%">✧</span>
-  <span class="sparkle" style="top:65%;left:12%">✦</span>
-  <span class="sparkle" style="top:84%;left:83%">✧</span>
-  <span class="sparkle" style="top:48%;left:92%">✦</span>
-  <span class="sparkle" style="top:8%;left:57%">✧</span>
+<div class="background">
+  <span class="star" style="top:12%;left:15%">✦</span>
+  <span class="star" style="top:28%;right:13%">✧</span>
+  <span class="star" style="top:70%;left:40%">✦</span>
+  <span class="star" style="top:50%;right:25%">✧</span>
+  <span class="star" style="top:88%;right:35%">✦</span>
 </div>
 
-<!-- Nyan cats -->
-<div class="nyan n1" aria-hidden="true">
-  <span class="trail"></span><span class="kitty">🐱</span>
+<div class="cat-area">
+  <div class="nyan one">🐱</div>
+  <div class="nyan two">🐱</div>
+  <div class="nyan three">🐱</div>
 </div>
 
-<div class="nyan n2" aria-hidden="true">
-  <span class="trail"></span><span class="kitty">🐱</span>
-</div>
-
-<div class="nyan n3" aria-hidden="true">
-  <span class="trail"></span><span class="kitty">🐱</span>
-</div>
-
-<!-- Airplane and flag -->
-<div class="plane-wrap" aria-hidden="true">
-  <svg class="plane" viewBox="0 0 220 105" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 48 Q22 31 58 34 L190 45 Q207 47 207 54 Q207 61 190 63 L58 72 Q23 75 12 59 Q6 53 12 48Z"
-      fill="#fff" stroke="#b5a1c7" stroke-width="2"/>
-    <path d="M91 42 L119 8 Q123 3 130 7 L122 45Z"
-      fill="#d9d2f4" stroke="#aa9bc4" stroke-width="2"/>
-    <path d="M91 65 L120 96 Q125 101 131 96 L123 62Z"
-      fill="#d9d2f4" stroke="#aa9bc4" stroke-width="2"/>
-    <path d="M25 43 L8 25 Q5 21 11 20 L49 39Z"
-      fill="#e7dff8" stroke="#aa9bc4" stroke-width="2"/>
-    <path d="M25 65 L8 83 Q5 87 11 88 L49 69Z"
-      fill="#e7dff8" stroke="#aa9bc4" stroke-width="2"/>
-    <path d="M15 48 Q2 53 15 59"
-      fill="none" stroke="#f2a6c7" stroke-width="3"/>
-    <g fill="#9a8eb4">
-      <circle cx="68" cy="48" r="3"/>
-      <circle cx="83" cy="49" r="3"/>
-      <circle cx="98" cy="50" r="3"/>
-      <circle cx="113" cy="51" r="3"/>
-      <circle cx="128" cy="52" r="3"/>
-      <circle cx="143" cy="53" r="3"/>
-    </g>
-  </svg>
-
-  <div class="flag">AVNI ♡</div>
+<div class="flight-path">
+  <div class="airplane">
+    <svg class="plane" viewBox="0 0 120 75" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 36 L108 27 Q116 27 110 34 L72 44 L53 67 L42 67 L49 45 L22 49 L14 59 L6 58 L12 42 L4 39 Q1 37 8 36Z" fill="#fff" stroke="#d58bac" stroke-width="2"/>
+      <path d="M49 35 L65 8 L77 8 L69 35" fill="#f4b4d0" stroke="#d58bac" stroke-width="2"/>
+      <path d="M48 44 L63 61 L73 61 L65 42" fill="#f4b4d0" stroke="#d58bac" stroke-width="2"/>
+      <circle cx="91" cy="32" r="2" fill="#d58bac"/>
+    </svg>
+    <div class="flag">AVNI ♡</div>
+  </div>
 </div>
 
 <main>
-<div class="container">
+  <h1>A Little Letter for Avni ♡</h1>
+  <p class="subtitle">A tiny message, delivered with a little effort ✨</p>
 
-  <h1>A little something for you ♡</h1>
-  <p class="intro">A tiny letter travelling through a very cute sky ☁️</p>
-
-  <div class="envelope-area" id="envelope"
-       role="button" tabindex="0"
-       aria-label="Open the envelope">
-
-    <div class="letter-peek">A letter for Avni ♡</div>
-    <div class="envelope"></div>
-    <div class="flap"></div>
-  </div>
-
-  <p class="tap-message" id="tapMessage">
-    Tap the envelope to open it ✉️
-  </p>
-
-  <section class="message-card" id="messageCard">
-    <h2>Dear Avni Ji,</h2>
-    <div class="letter-text" id="letterText"></div>
-
-    <div class="signature" id="signature" hidden>
-      Take care,<br>Your friend 😭
+  <section class="envelope-stage" id="envelopeStage">
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="heart">💌</div>
     </div>
+    <p class="tap-text">A letter is waiting for you... tap the envelope ♡</p>
   </section>
 
-  <section class="cookie-section" id="cookieSection">
-    <h3>One tiny question… 🍪</h3>
-    <p>Will you accept this little apology?</p>
+  <section class="letter-stage" id="letterStage">
+    <div class="letter">
+      <h2>A Little Apology</h2>
 
-    <div class="buttons">
-      <button class="accept" id="acceptBtn">
-        Take the cookie 🍪
-      </button>
+      <p class="greeting">Dear Avni Ji,</p>
 
-      <button class="later" id="laterBtn">
-        Save it for later 🌷
-      </button>
+      <div class="message" id="message">
+        There's something I wanted to say...
+      </div>
+
+      <div class="signature" id="signature" style="display:none">
+        Yours sincerely,<br>
+        Akif 😭
+      </div>
+
+      <div class="choices" id="choices" style="display:none">
+        <p>So... can we be good? 🥹</p>
+        <button class="choice-btn" onclick="reply('accepted')">It's okay ♡</button>
+        <button class="choice-btn" onclick="reply('later')">Give me a moment</button>
+        <p id="response"></p>
+      </div>
     </div>
+
+    <button class="replay-btn" onclick="location.reload()">Read again ↻</button>
   </section>
-
-  <div class="controls">
-    <button class="utility" id="replayBtn">↻ Read again</button>
-    <button class="utility" id="musicBtn">♫ Piano: Off</button>
-  </div>
-
-  <p class="footer">
-    Made with a little kindness, clouds and cats ♡
-  </p>
-
-</div>
 </main>
 
+<footer>Made with a little kindness and lots of Nyan Cats ♡</footer>
+
 <script>
-const apology =
-"I just wanted to say I'm genuinely sorry if I've ever said or done anything that upset you. 😭\n\n" +
-"I never intended to hurt you or make things awkward between us. Sometimes I might joke around a little too much or say things without thinking, but that doesn't mean I don't value our friendship.\n\n" +
-"I hope you know that I genuinely appreciate having you as a friend. And yes, this letter has been delivered by an entire aviation and Nyan Cat department, so please acknowledge their hard work. 😭\n\n" +
-"So, please accept this little apology from me, Avni Ji. 🥹\n\n" +
-"No hard feelings, okay?";
+const apology = `I just wanted to say I'm genuinely sorry if I've ever said or done anything that upset you. 😭
 
-const acceptURL = "https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8D%AA+I'll+accept+it!";
+I never intended to hurt you or make things awkward between us.
 
-const laterURL = "https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8C%B7+Save+it+for+later...";
+Sometimes I might joke around a little too much or say things without thinking, but that doesn't mean I don't value our friendship.
 
-const envelope = document.getElementById("envelope");
-const tapMessage = document.getElementById("tapMessage");
-const messageCard = document.getElementById("messageCard");
-const letterText = document.getElementById("letterText");
-const signature = document.getElementById("signature");
-const cookieSection = document.getElementById("cookieSection");
+I genuinely appreciate having you as a friend, and I hope we can leave any awkwardness behind.
 
-let opened = false;
-let typingTimer = null;
-let audioContext = null;
-let musicTimer = null;
-let musicOn = false;
+So please accept this little apology from me, Avni Ji. 🥹
 
-function openLetter() {
-  if(opened) return;
+No hard feelings, okay?`;
 
-  opened = true;
+function openEnvelope() {
+  const envelope = document.getElementById("envelope");
+  const envelopeStage = document.getElementById("envelopeStage");
+  const letterStage = document.getElementById("letterStage");
+
   envelope.classList.add("open");
-  tapMessage.textContent = "Your letter is ready… tap it to read ♡";
 
   setTimeout(() => {
-    messageCard.classList.add("show");
-    tapMessage.textContent = "A little message, just for you ♡";
-    typeLetter();
-    messageCard.scrollIntoView({
-      behavior:"smooth",
-      block:"center"
-    });
-  },1500);
+    envelopeStage.style.display = "none";
+    letterStage.style.display = "block";
+  }, 1000);
 }
 
-function typeLetter() {
-  clearInterval(typingTimer);
-  letterText.textContent = "";
-  signature.hidden = true;
-  cookieSection.classList.remove("show");
+let typingTimer;
 
+function revealMessage() {
+  const message = document.getElementById("message");
+  const signature = document.getElementById("signature");
+  const choices = document.getElementById("choices");
+
+  message.textContent = "";
   let i = 0;
 
+  clearInterval(typingTimer);
+
   typingTimer = setInterval(() => {
-    letterText.textContent += apology.charAt(i);
+    message.textContent += apology.charAt(i);
     i++;
 
-    if(i >= apology.length) {
+    if (i >= apology.length) {
       clearInterval(typingTimer);
-      signature.hidden = false;
-      cookieSection.classList.add("show");
-
-      cookieSection.scrollIntoView({
-        behavior:"smooth",
-        block:"nearest"
-      });
+      signature.style.display = "block";
+      choices.style.display = "block";
     }
-  },28);
+  }, 25);
 }
 
-envelope.addEventListener("click",openLetter);
-
-envelope.addEventListener("keydown",e => {
-  if(e.key === "Enter" || e.key === " ") {
-    e.preventDefault();
-    openLetter();
+// Start typing when the letter appears.
+const observer = new MutationObserver(() => {
+  if (document.getElementById("letterStage").style.display === "block") {
+    observer.disconnect();
+    revealMessage();
   }
 });
 
-document.getElementById("acceptBtn").addEventListener("click",() => {
-  window.open(acceptURL,"_blank","noopener");
+observer.observe(document.getElementById("letterStage"), {
+  attributes: true,
+  attributeFilter: ["style"]
 });
 
-document.getElementById("laterBtn").addEventListener("click",() => {
-  window.open(laterURL,"_blank","noopener");
-});
+function reply(choice) {
+  const response = document.getElementById("response");
 
-document.getElementById("replayBtn").addEventListener("click",() => {
-  clearInterval(typingTimer);
-  opened = false;
-
-  envelope.classList.remove("open");
-  messageCard.classList.remove("show");
-  cookieSection.classList.remove("show");
-
-  letterText.textContent = "";
-  signature.hidden = true;
-
-  tapMessage.textContent = "Tap the envelope to open it ✉️";
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
-});
-
-/* Gentle piano-like background notes */
-function playNote(freq,duration) {
-  if(!audioContext) return;
-
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-
-  oscillator.type = "sine";
-  oscillator.frequency.value = freq;
-
-  gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(
-    0.045,audioContext.currentTime+0.03
-  );
-  gain.gain.exponentialRampToValueAtTime(
-    0.0001,audioContext.currentTime+duration
-  );
-
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
-
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime+duration+0.03);
-}
-
-const notes = [
-  523.25,659.25,783.99,659.25,
-  587.33,698.46,783.99,698.46
-];
-
-let noteIndex = 0;
-
-document.getElementById("musicBtn").addEventListener("click",async () => {
-  const button = document.getElementById("musicBtn");
-
-  if(!musicOn) {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-
-    if(!AudioCtx) {
-      button.textContent = "♫ Audio unavailable";
-      return;
-    }
-
-    audioContext = audioContext || new AudioCtx();
-
-    if(audioContext.state === "suspended") {
-      await audioContext.resume();
-    }
-
-    musicOn = true;
-    button.textContent = "♫ Piano: On";
-
-    playNote(notes[noteIndex++ % notes.length],0.8);
-
-    musicTimer = setInterval(() => {
-      playNote(notes[noteIndex++ % notes.length],0.8);
-    },650);
-
+  if (choice === "accepted") {
+    response.textContent = "Thank you, Avni Ji! 🥹♡";
   } else {
-    musicOn = false;
-    clearInterval(musicTimer);
-    button.textContent = "♫ Piano: Off";
+    response.textContent = "Of course, take your time. ♡";
   }
-});
+}
 </script>
 
 </body>
